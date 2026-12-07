@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bidwise — Privacy Policy</title>
+<meta name="description" content="Privacy policy for Bidwise, a Google Ads connector for Claude.">
+<style>body{font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;max-width:860px;margin:40px auto;padding:0 20px;line-height:1.7;color:#1d2433}h1,h2,h3{line-height:1.3}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #d8dde6;padding:8px;vertical-align:top;font-size:.95em}th{background:#f3f5f9}code{background:#f3f5f9;padding:1px 4px;border-radius:4px}a{color:#0b57d0}.lang{margin:0 0 24px}.lang a{margin-inline-end:12px}hr{border:0;border-top:1px solid #d8dde6;margin:40px 0}footer{font-size:.85em;color:#5b6475;margin:40px 0}</style>
+</head>
+<body>
+<nav class="lang"><a href="../">Bidwise home</a> · <a href="#en">English</a> · <a href="#ar">العربية</a></nav>
+<section id="en">
+<h3>Bidwise privacy policy</h3>
+<p>Last updated: 7 December 2026</p>
+<p>Bidwise is a free connector that lets the Claude app read and manage a Google Ads account you already have access to. It is published by Forsa for Training and Consulting LLC (فرصه لخدمات التدريب والاستشارات), Egypt ("we"). Contact: <a href="mailto:forsatmeec@gmail.com">forsatmeec@gmail.com</a>.</p>
+<p><strong>1. The short version</strong>
+- Bidwise runs on your computer. We operate no server for it and receive none of your data.
+- Your Google sign-in is stored only on your computer.
+- What Bidwise reads from Google Ads is passed to Claude so it can answer you.
+- We do not sell your data, use it for advertising, or use it to train AI models.</p>
+<p><strong>2. What Bidwise accesses</strong></p>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Source</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Your Google account email</td>
+<td>Google sign-in</td>
+<td>To show which account is connected</td>
+</tr>
+<tr>
+<td>Google Ads account data: accounts, campaigns, ad groups, ads, keywords, search terms, assets, audiences (names and sizes), targeting, budgets, bids, conversion settings, performance figures, recommendations, experiments</td>
+<td>Google Ads API</td>
+<td>To answer your questions and prepare the changes you ask for</td>
+</tr>
+<tr>
+<td>Change history, including the email address of whoever made each change</td>
+<td>Google Ads API</td>
+<td>To show what changed, when and by whom</td>
+</tr>
+<tr>
+<td>Sales you choose to upload: order number, value, currency, time, Google click id</td>
+<td>A file or values you provide</td>
+<td>To send offline conversions to Google at your request</td>
+</tr>
+<tr>
+<td>Customer lists you choose to upload: emails and phone numbers</td>
+<td>A file on your computer</td>
+<td>To create or update a Customer Match audience at your request</td>
+</tr>
+</tbody>
+</table>
+<p>Bidwise asks Google for two permissions: managing your Google Ads campaigns (<code>adwords</code>) and sending conversion and audience data (<code>datamanager</code>), plus your email address. Google offers no read-only Google Ads permission. Bidwise never changes anything without showing you a preview and getting your approval.</p>
+<p><strong>3. Where the data goes</strong>
+- <strong>Your computer.</strong> Bidwise talks to Google directly from your machine.
+- <strong>Google.</strong> Requests go to Google's APIs under your own Google account. Changes, uploaded sales and hashed customer lists are sent to Google because you asked for them.
+- <strong>Anthropic (Claude).</strong> The results Bidwise returns become part of your conversation, so Anthropic processes them to produce Claude's answer. This includes Google Ads data and the email addresses shown in change history. Anthropic's handling is governed by your agreement with Anthropic: https://www.anthropic.com/legal/privacy
+- <strong>Us.</strong> Nothing. Bidwise has no analytics, no telemetry and no account with us.
+- <strong>Anyone else.</strong> No one.</p>
+<p><strong>Approval page.</strong> For critical changes Bidwise can open a page on your own computer (address 127.0.0.1) where you approve or reject the change. That page is served by Bidwise on your machine and sends nothing anywhere else.</p>
+<p><strong>4. Customer lists</strong>
+- Bidwise reads the file on your computer, normalises and hashes each email and phone number with SHA-256 there, and sends only the hashes to Google.
+- Raw emails and phone numbers are not sent to Claude and not sent to us. Claude receives counts only (rows read, rows sent, rows skipped).
+- You are responsible for having the right to upload the list and for meeting Google's Customer Match policy.</p>
+<p><strong>5. What is stored and for how long</strong></p>
+<p>Everything is kept in the folder <code>.bidwise</code> in your user profile, readable only by your user account:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Contents</th>
+<th>Kept until</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>credentials.json</code></td>
+<td>Your OAuth client id and secret, Google refresh token, account email, granted permissions, connection date</td>
+<td>You disconnect or delete it</td>
+</tr>
+<tr>
+<td><code>usage.json</code></td>
+<td>A count of API calls per day</td>
+<td>You delete it</td>
+</tr>
+<tr>
+<td><code>budget-ledger.json</code></td>
+<td>Budget changes made through Bidwise in the last 24 hours, used to enforce the daily limit</td>
+<td>You delete it</td>
+</tr>
+<tr>
+<td><code>config.json</code></td>
+<td>Your Bidwise settings (default account, protected campaigns, limits, approval options)</td>
+<td>You change or delete it</td>
+</tr>
+<tr>
+<td><code>uploads-ledger.json</code></td>
+<td>Sales uploaded through Bidwise: order number, click id, value, currency, time</td>
+<td>You delete it</td>
+</tr>
+</tbody>
+</table>
+<p>Customer list files are read and not copied. We keep nothing, because we receive nothing.</p>
+<p><strong>6. Google user data — Limited Use</strong></p>
+<p>Bidwise's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. In particular:
+- Google user data is used only to provide the features you see in Bidwise.
+- It is transferred only to Google and to Anthropic, to carry out your requests, and never to advertising platforms or data brokers.
+- It is not used to serve or target advertising to you, or to assess creditworthiness.
+- No person at Forsa reads it; it never reaches us.
+- It is not used to develop or train AI or machine-learning models.</p>
+<p><strong>7. Removing access</strong>
+1. In Claude: Settings &gt; Extensions &gt; Bidwise &gt; remove.
+2. Delete the <code>.bidwise</code> folder in your user profile (Windows: <code>C:\Users\&lt;you&gt;\.bidwise</code>; macOS / Linux: <code>~/.bidwise</code>).
+3. In your Google Account: https://myaccount.google.com/permissions &gt; select the app &gt; Remove access. This cancels the token even if a copy of the file exists.
+4. If you created your own OAuth client, you can also delete it in Google Cloud Console.</p>
+<p>Changes already made in Google Ads and data already uploaded to Google stay in Google; manage them in Google Ads.</p>
+<p><strong>8. Children.</strong> Bidwise is a tool for advertisers and is not directed at anyone under 18.</p>
+<p><strong>9. Changes.</strong> We will post changes here and change the date above. If we ever change how Google user data is used, we will ask for your consent first.</p>
+<p><strong>10. Contact.</strong> Forsa for Training and Consulting LLC, Egypt. <a href="mailto:forsatmeec@gmail.com">forsatmeec@gmail.com</a>.</p>
+<hr />
+</section>
+<hr>
+<section id="ar" dir="rtl" lang="ar">
+<h3>سياسة الخصوصية — Bidwise</h3>
+<p>آخر تحديث: ٧ ديسمبر ٢٠٢٦</p>
+<p>‏Bidwise أداة مجانية تربط تطبيق Claude بحساب Google Ads الذي تملك صلاحية الدخول إليه، لقراءته وإدارته. الناشر: شركة فرصه لخدمات التدريب والاستشارات (ذ.م.م)، مصر ("نحن"). للتواصل: <a href="mailto:forsatmeec@gmail.com">forsatmeec@gmail.com</a>.</p>
+<p><strong>١. الخلاصة</strong>
+- ‏Bidwise يعمل على جهازك. لا نشغّل له أي خادم ولا يصلنا شيء من بياناتك.
+- بيانات تسجيل دخولك إلى Google تُحفظ على جهازك فقط.
+- ما يقرؤه Bidwise من Google Ads يُرسل إلى Claude ليجيبك.
+- لا نبيع بياناتك، ولا نستخدمها في الإعلانات، ولا في تدريب نماذج الذكاء الاصطناعي.</p>
+<p><strong>٢. البيانات التي يصل إليها Bidwise</strong></p>
+<table>
+<thead>
+<tr>
+<th>البيانات</th>
+<th>المصدر</th>
+<th>السبب</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>بريد حساب Google الخاص بك</td>
+<td>تسجيل الدخول عبر Google</td>
+<td>لإظهار الحساب المتصل</td>
+</tr>
+<tr>
+<td>بيانات حساب Google Ads: الحسابات، الحملات، المجموعات الإعلانية، الإعلانات، الكلمات المفتاحية، عبارات البحث، الأصول، الجماهير (الأسماء والأحجام)، الاستهداف، الميزانيات، عروض الأسعار، إعدادات التحويلات، أرقام الأداء، التوصيات، التجارب</td>
+<td>Google Ads API</td>
+<td>للإجابة عن أسئلتك وتجهيز التغييرات التي تطلبها</td>
+</tr>
+<tr>
+<td>سجل التغييرات، ويشمل البريد الإلكتروني لمن أجرى كل تغيير</td>
+<td>Google Ads API</td>
+<td>لمعرفة ما الذي تغيّر ومتى ومن غيّره</td>
+</tr>
+<tr>
+<td>المبيعات التي تختار رفعها: رقم الطلب، القيمة، العملة، الوقت، معرّف النقرة من Google</td>
+<td>ملف أو قيم تقدّمها أنت</td>
+<td>لإرسال التحويلات غير المتصلة إلى Google بطلبك</td>
+</tr>
+<tr>
+<td>قوائم العملاء التي تختار رفعها: البريد الإلكتروني وأرقام الهاتف</td>
+<td>ملف على جهازك</td>
+<td>لإنشاء أو تحديث جمهور Customer Match بطلبك</td>
+</tr>
+</tbody>
+</table>
+<p>يطلب Bidwise من Google صلاحيتين: إدارة حملات Google Ads (<code>adwords</code>) وإرسال بيانات التحويلات والجماهير (<code>datamanager</code>)، إضافة إلى بريدك الإلكتروني. لا توفّر Google صلاحية للقراءة فقط في Google Ads. ولا يغيّر Bidwise أي شيء قبل أن يعرض عليك معاينة ويحصل على موافقتك.</p>
+<p><strong>٣. أين تذهب البيانات</strong>
+- <strong>جهازك.</strong> يتصل Bidwise بـ Google مباشرة من جهازك.
+- <strong>Google.</strong> الطلبات تذهب إلى واجهات Google بحسابك أنت. التغييرات والمبيعات المرفوعة وقوائم العملاء المشفّرة تُرسل إلى Google لأنك طلبت ذلك.
+- <strong>Anthropic ‏(Claude).</strong> النتائج التي يعيدها Bidwise تصبح جزءًا من محادثتك، فتعالجها Anthropic لإنتاج إجابة Claude. يشمل ذلك بيانات Google Ads وعناوين البريد الظاهرة في سجل التغييرات. تعامل Anthropic معها يحكمه اتفاقك معها: https://www.anthropic.com/legal/privacy
+- <strong>نحن.</strong> لا شيء. لا توجد في Bidwise تحليلات ولا قياس استخدام ولا حساب لدينا.
+- <strong>أي طرف آخر.</strong> لا أحد.</p>
+<p><strong>٤. قوائم العملاء</strong>
+- يقرأ Bidwise الملف على جهازك، ويوحّد صيغة كل بريد ورقم هاتف ثم يشفّره بخوارزمية SHA-256 على الجهاز نفسه، ويرسل القيم المشفّرة فقط إلى Google.
+- البريد وأرقام الهاتف الأصلية لا تُرسل إلى Claude ولا إلينا. يصل إلى Claude الأعداد فقط (الصفوف المقروءة، المرسلة، المتروكة).
+- أنت المسؤول عن حقك في رفع القائمة وعن الالتزام بسياسة Customer Match لدى Google.</p>
+<p><strong>٥. ما الذي يُحفظ وإلى متى</strong></p>
+<p>كل شيء يُحفظ في المجلد <code>.bidwise</code> داخل ملف المستخدم على جهازك، ولا يقرؤه إلا حسابك:</p>
+<table>
+<thead>
+<tr>
+<th>الملف</th>
+<th>المحتوى</th>
+<th>يبقى حتى</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>credentials.json</code></td>
+<td>معرّف وسرّ عميل OAuth، رمز التحديث من Google، بريد الحساب، الصلاحيات الممنوحة، تاريخ الربط</td>
+<td>تفصل الربط أو تحذف الملف</td>
+</tr>
+<tr>
+<td><code>usage.json</code></td>
+<td>عدد طلبات الواجهة في اليوم</td>
+<td>تحذفه</td>
+</tr>
+<tr>
+<td><code>budget-ledger.json</code></td>
+<td>تغييرات الميزانية التي تمت عبر Bidwise في الأيام الأخيرة، لتطبيق الحد اليومي</td>
+<td>تحذفه</td>
+</tr>
+<tr>
+<td><code>uploads-ledger.json</code></td>
+<td>المبيعات المرفوعة عبر Bidwise: رقم الطلب، معرّف النقرة، القيمة، العملة، الوقت</td>
+<td>تحذفه</td>
+</tr>
+</tbody>
+</table>
+<p>ملفات قوائم العملاء تُقرأ ولا تُنسخ. ونحن لا نحتفظ بشيء لأنه لا يصلنا شيء.</p>
+<p><strong>٦. بيانات مستخدمي Google — الاستخدام المحدود (Limited Use)</strong></p>
+<p>استخدام Bidwise للمعلومات الواردة من واجهات Google ونقلها إلى أي تطبيق آخر يلتزم بـ<a href="https://developers.google.com/terms/api-services-user-data-policy">سياسة بيانات المستخدم لخدمات Google API</a>، بما فيها متطلبات الاستخدام المحدود. وعلى وجه التحديد:
+- تُستخدم بيانات مستخدمي Google فقط لتقديم الخصائص التي تراها في Bidwise.
+- لا تُنقل إلا إلى Google وإلى Anthropic لتنفيذ طلباتك، ولا تُنقل أبدًا إلى منصات إعلانية أو وسطاء بيانات.
+- لا تُستخدم لعرض إعلانات لك أو استهدافك بها، ولا لتقييم الجدارة الائتمانية.
+- لا يطّلع عليها أي شخص في شركة فرصه؛ فهي لا تصلنا أصلًا.
+- لا تُستخدم لتطوير أو تدريب نماذج الذكاء الاصطناعي أو تعلّم الآلة.</p>
+<p><strong>٧. إلغاء الوصول</strong>
+١. في Claude: ‏Settings &gt; Extensions &gt; Bidwise ثم الإزالة.
+٢. احذف المجلد <code>.bidwise</code> من ملف المستخدم (ويندوز: <code>C:\Users\&lt;اسمك&gt;\.bidwise</code>، ماك / لينكس: <code>~/.bidwise</code>).
+٣. في حساب Google: ‏https://myaccount.google.com/permissions ثم اختر التطبيق ثم "إزالة الوصول". هذا يلغي الرمز حتى لو بقيت نسخة من الملف.
+٤. إذا أنشأت عميل OAuth خاصًا بك، يمكنك حذفه أيضًا من Google Cloud Console.</p>
+<p>التغييرات التي تمت في Google Ads والبيانات التي رُفعت إلى Google تبقى لدى Google؛ تُدار من داخل Google Ads.</p>
+<p><strong>٨. الأطفال.</strong> ‏Bidwise أداة للمعلنين وليست موجهة لمن هم دون ١٨ عامًا.</p>
+<p><strong>٩. التعديلات.</strong> ننشر أي تعديل هنا ونغيّر التاريخ أعلاه. وإذا تغيّرت طريقة استخدام بيانات مستخدمي Google سنطلب موافقتك أولًا.</p>
+<p><strong>١٠. التواصل.</strong> شركة فرصه لخدمات التدريب والاستشارات (ذ.م.م)، مصر. <a href="mailto:forsatmeec@gmail.com">forsatmeec@gmail.com</a>.</p>
+<hr />
+</section>
+<footer>© 2026 Forsa for Training and Consulting LLC (فرصه لخدمات التدريب والاستشارات), Egypt.</footer>
+</body>
+</html>
