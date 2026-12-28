@@ -100,6 +100,12 @@ function reset(s=''){
   el('slot').textContent='';el('entry').hidden=false;
   form.reset();pwd.value='';show(false);message(s,true);unlock.disabled=false;pwd.disabled=false;reveal.disabled=false;
 }
+// Keep the sandbox viewport on an even pixel boundary in older embedded browsers.
+function fitDashboard(){
+  if(frame)frame.style.height='calc(100% - '+(el('slot').clientHeight%2)+'px)';
+}
+window.addEventListener('resize',fitDashboard);
+if(window.ResizeObserver)new ResizeObserver(fitDashboard).observe(el('slot'));
 function checkIdle(refresh){
   if(!frame)return;
   if(Date.now()>=until){reset('انتهت الجلسة. أدخل كلمة المرور لفتح اللوحة.');return}
@@ -144,7 +150,7 @@ form.addEventListener('submit',async e=>{
     frame.setAttribute('referrerpolicy','no-referrer');
     const heartbeat='<scr'+'ipt>(()=>{let last=0;const signal=e=>{if(e.isTrusted&&Date.now()-last>1500){last=Date.now();parent.postMessage("aql.activity","*")}};for(const k of ["pointerdown","keydown","input","wheel","touchstart","scroll"])document.addEventListener(k,signal,{passive:true,capture:true})})();</scr'+'ipt>';
     frame.srcdoc=html.replace(/<\/body>\s*<\/html>\s*$/i,()=>heartbeat+'</body></html>');
-    el('entry').hidden=true;el('workspace').hidden=false;el('slot').appendChild(frame);
+    el('entry').hidden=true;el('workspace').hidden=false;el('slot').appendChild(frame);fitDashboard();
     until=Date.now()+idle;checkIdle(false);el('lock').focus();
   }catch(_){
     if(seq!==generation)return;
