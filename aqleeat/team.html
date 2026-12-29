@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-skin="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://vrrpkgcghtcfyfilwwzs.supabase.co; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>التدريبات العقلية | مساحة الفريق</title>
+<style>
+:root{--ink:#132d32;--paper:white;--bg:#edf3ef;--accent:#075144;--inverse:white;--tint:#e2f3eb;--muted:#354f54;--edge:#64817b;--rule:#b5c9c3;--warning:#fff0db;--warn:#6c3309;--focus:#0b57c2;color-scheme:light}
+:root[data-skin=dark]{--ink:#fff;--paper:#14272d;--bg:#0a171b;--accent:#8defc9;--inverse:#112922;--tint:#193f37;--muted:#d5ebec;--edge:#a3c4c0;--rule:#547877;--warning:#37250a;--warn:#ffe7b7;--focus:#ffee5d;color-scheme:dark}
+:root[data-skin=contrast]{--ink:#000;--paper:#fff;--bg:#fff;--accent:#000;--inverse:#fff;--tint:#fff;--muted:#000;--edge:#000;--rule:#000;--warning:#fffcba;--warn:#000;--focus:#0048e6}
+*{box-sizing:border-box}
+body{margin:0;font:500 18px/1.8 Tahoma,Arial,sans-serif;color:var(--ink);background:var(--bg);border-top:5px solid var(--accent);overflow-wrap:anywhere}
+#top,.page{max-width:1180px;padding:1rem 1.25rem;margin:auto}
+#top,.actions,.statusbar{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+#top{border-bottom:1px solid var(--rule)}
+#top strong{font-size:1.16em;color:var(--accent)}
+#top select,#top button,.actions button{width:auto;flex:1 1 auto}
+#top a{font-weight:bold;color:var(--accent);text-underline-offset:5px}
+#top select{padding-inline:.68em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+[hidden]{display:none!important}
+#content.narrow{max-width:550px;margin:clamp(8px,4vh,48px) auto 0}
+.gbox,.ghero{background:var(--paper);border-radius:18px;border:1px solid var(--rule);padding:1.2em 1.35em;margin:0 0 1em;min-width:0}
+.ghero{background:var(--tint);border-color:var(--edge)}
+.gbox p,.ghero p{margin:.3em 0 .8em}
+.gtitle{font-size:1.55em;line-height:1.4;margin:0 0 .45em}
+.gsub{margin:0 0 .45em;font-size:1.2em;color:var(--accent)}
+.gnote,.gkey{display:block;color:var(--muted);font-size:.95em}
+.gkey{font-weight:bold;color:var(--accent);margin-bottom:.3em}
+#notice{max-width:800px;margin:0 auto 1rem;background:var(--warning);color:var(--warn);padding:.8em 1em;border-radius:10px;border-inline-start:4px solid currentColor}
+#notice.good{background:var(--tint);color:var(--accent)}
+#notice:empty{display:none}
+#content label.gl{display:block;font-weight:700;margin:.6em 0}
+.gl input,.gl select,#top select,.gbtn{display:block;min-width:0;width:100%;max-width:100%;font:inherit;line-height:1.65;border-radius:10px;background:var(--paper);color:var(--ink);padding:.58em .75em;border:1.5px solid var(--edge);min-height:48px}
+.gl input,.gl select{margin:.2em 0 .6em}
+.gl select,#top select{height:3.1em;padding-block:.1em}
+.gbtn{cursor:pointer;font-weight:bold}
+.gbtn.main{color:var(--inverse);background:var(--accent);border-color:var(--accent)}
+.gbtn:hover{box-shadow:0 0 0 2px var(--accent)}
+.gbtn:disabled{opacity:.7;cursor:wait}
+.gcheck{display:flex;align-items:flex-start;gap:.5em;margin:.7em 0}
+.gcheck input{min-width:1.2rem;width:1.2rem;height:1.2rem;margin-top:.36rem;accent-color:var(--accent)}
+#manualSecret{display:block;background:var(--tint);padding:.6rem;text-align:center;font:700 1.1rem/1.7 monospace;direction:ltr;user-select:all;border-radius:9px;overflow-wrap:anywhere}
+.ggrid,.gfacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8em}
+.ggrid>.gbox{margin:0}
+.gfacts{margin:.7em 0;gap:.5em}
+.gmetric{background:var(--tint);border:1px solid var(--rule);border-radius:12px;padding:.6em .8em}
+.gmetric bdi{display:block;font-size:1.45em;font-weight:800;line-height:1.5;color:var(--accent)}
+.gline{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.3rem .8rem;align-items:baseline;padding:.45em 0;border-bottom:1px solid var(--rule)}
+.gline:last-child{border:0}
+.gline bdi{font-weight:bold}
+#content details.log{margin:.65em 0}
+#content details.log>summary{cursor:pointer;font-weight:700;color:var(--accent)}
+.gwarning{background:var(--warning);color:var(--warn);padding:.6em .85em;border-radius:10px;margin:.75em 0}
+.gafter{margin-top:1em}
+#under{font-size:.94em;color:var(--muted);text-align:center;padding:.85em}
+@media(max-width:810px){.ggrid{grid-template-columns:1fr}#top,.page{padding:.85rem}.gbox,.ghero{padding:.9em}#top .actions{flex:1 1 100%}}
+@media(max-width:410px){.gfacts{grid-template-columns:1fr}.gmetric{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.1em .5em}#top,.page{padding:.6rem}.gmetric bdi{font-size:1.18em}.gtitle{font-size:1.35em}}
+@media print{body>*{display:none!important}}
+</style></head>
+<body>
+<header id="top"><strong>التدريبات العقلية</strong><a href="./">العودة للّوحة</a><div class="actions"><select aria-label="ألوان العرض" id="skin"><option value="light">فاتح</option><option value="dark">داكن</option><option value="contrast">تباين أعلى</option></select><button id="exit" type="button" hidden class="gbtn">تسجيل الخروج</button></div></header>
+<main class="page"><div id="notice" role="status" tabindex="-1" aria-live="polite"></div><div id="content" class="narrow"></div><noscript>يتطلب الدخول تشغيل JavaScript في متصفح حديث.</noscript><div id="under">الدفعة 151 · بيانات مجمّعة حسب الصلاحية · قفل بعد 15 دقيقة من عدم الاستخدام</div></main>
+<script>/* Aqleeat • Arabic decision workspace | dependency-free, browser + Node */
+(function(root,factory){
+  'use strict';
+  var api=factory();
+  if(typeof module==='object' && module.exports) module.exports=api;
+  else root.AqAgents=api;
+})(typeof window!=='undefined'?window:null,function(){
+'use strict';
+const version='1.0.0';
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const safeInt=n=>Number.isSafeInteger(n)&&n>=0&&n<=999999999;
+const numeric=n=>safeInt(n)?n:null;
+const date=x=>typeof x==='string'&&/^20\d\d-\d\d-\d\d$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x?x:null;
+function today(){
+  try{
+    const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+    return ['year','month','day'].map(k=>parts.find(p=>p.type===k).value).join('-');
+  }catch(_){return null;}
+}
+const num=n=>n==null?'غير متاح':n.toLocaleString('en-US',{maximumFractionDigits:2});
+const pct=(n,d)=>n!=null&&d>0&&n<=d?num(100*n/d)+'%':'غير متاح';
+const visible=n=>n===0||n>=10;
+const count=n=>visible(n)?num(n):n==null?'غير متاح':'عدد محجوب';
+const markets={
+  LY:{name:'ليبيا',pre:'ليبيا',hello:'أهلًا بك، معك فريق التدريبات العقلية في خدمة أهل ليبيا.',ask:'شنو أكثر حاجة تحبّ تسأل عليها قبل ما تبدأ؟',cta:'راسلنا واسأل عن خطوات البداية في ليبيا.',branch:'تحقّق من توقيت اللقاء بتوقيت ليبيا وطريقة السداد المعتمدة من الفرع.'},
+  PS:{name:'فلسطين',pre:'فلسطين',hello:'أهلًا وسهلًا، معك فريق التدريبات العقلية.',ask:'شو بتحب تعرف عن خطوات التدريب قبل ما تبدأ؟',cta:'اسألنا عن خطوات البداية للمتدربين من فلسطين.',branch:'اسأل عن وسيلة التواصل المفضّلة. لا تفترض ظروف الاتصال أو توفّر التسجيلات البديلة.'},
+  EG:{name:'مصر',pre:'مصر',hello:'أهلًا بيك، معاك فريق التدريبات العقلية.',ask:'إيه اللي تحب تعرفه عن التدريب قبل ما تبدأ؟',cta:'اسألنا عن خطوات البداية في مصر.',branch:'طابق وجهة مصر وشروط السداد مع الفرع قبل إضافة أي تفاصيل تجارية.'},
+  GCC:{name:'الخليج',pre:'دول الخليج',hello:'حيّاك الله، معك فريق التدريبات العقلية.',ask:'ما الذي تحب الاستفسار عنه قبل أن تبدأ؟',cta:'اذكر بلدك لنراجع معك خطوات البداية.',branch:'حدّد الدولة أولًا. لا تعمّم شروط دولة أو عملتها على بقية الخليج.'}
+};
+const personas={
+  quran:{name:'تثبيت حفظ القرآن',who:'شخص يحفظ ويريد تثبيت ما سبق',topic:'تثبيت المحفوظ',hooks:['بعد إغلاق المصحف، أي موضع توقفت عنده في التسميع؟','قبل إضافة صفحة جديدة، ماذا تذكر من مراجعتك الماضية؟'],tip:'اختر مقطعًا مما حفظت. سمّعه من ذاكرتك ودوّن موضع التوقف، ثم راجعه من المصحف.',ask:'هل الأولوية الآن لبدء الحفظ أم لتثبيت ما سبق؟',shot:'مصحف مغلق بجوار مفكرة متابعة',measure:'دقة التسميع عند المراجعة اللاحقة',options:'بداية الحفظ، ربط المقاطع، أم تثبيت ما سبق؟'},
+  study:{name:'وليّ أمر • الدراسة',who:'وليّ أمر يبحث عن طريقة لمراجعة الدروس',topic:'شرح الدرس من الذاكرة',hooks:['عندما يُغلق الكتاب، أي فكرة يستطيع ابنك شرحها بكلماته؟','في المراجعة التالية، كيف تعرفون ما بقي من درس الأمس؟'],tip:'اختاروا فقرة قصيرة. دعوا ابنكم يشرح الفكرة بكلماته ثم ارجعوا للكتاب معًا لمعرفة ما يحتاج إلى مراجعة.',ask:'هل الأولوية لتنظيم المراجعة أم لاسترجاع الأفكار؟',shot:'دفتر على مكتب وعنوان درس دون أسماء أو صور أطفال',measure:'الأفكار التي أمكن شرحها لاحقًا',options:'ترتيب الفكرة، شرحها، أم تذكّرها لاحقًا؟'},
+  language:{name:'تعلّم اللغات',who:'متعلّم يتعرّف على الكلمات عند القراءة ويبحث عن استخدامها',topic:'استرجاع المفردات',hooks:['تتعرّف على الكلمة في القائمة. هل تستحضرها وقت الكلام؟','بعد انتهاء الدرس، أيّ الكلمات تستخدمها في جملة من عندك؟'],tip:'غطِّ قائمة الكلمات. اختر موقفًا من يومك وحاول وصفه بالكلمات التي تعلّمتها، ثم راجع ما غاب عنك.',ask:'هل تريد تذكّر المعنى أم استحضار الكلمة في الحديث؟',shot:'بطاقات مفردات ينقلب وجهها إلى الجانب الفارغ',measure:'استخدام مفردات الدرس في سياق جديد',options:'المعنى، النطق، أم اختيار الكلمة المناسبة؟'}
+};
+const channels=[['إعلان','وعي'],['سيناريو فيديو','استكشاف'],['منشور تفاعلي','مشاركة'],['صفحة هبوط','تقييم'],['واتساب','تأهيل'],['تتابع بريد','متابعة'],['مكالمة','حوار']];
+const objectives={next:'استفسار عن دفعة قادمة',enroll:'تسجيل الدفعة الحالية',support:'دعم المتدربين'};
+const defaults={market:'LY',persona:'quran',angle:0,objective:'next',channel:0};
+function options(v){
+  const o=Object.assign(Object.create(null),defaults,v||{});
+  if(['market','persona','objective'].some(k=>typeof o[k]!=='string'))throw Error('صيغة السياق غير صالحة');
+  if(!own(markets,o.market)||!own(personas,o.persona)||!own(objectives,o.objective)||![0,1].includes(o.angle)||!Number.isInteger(o.channel)||!channels[o.channel])throw Error('سياق غير صالح');
+  return {market:o.market,persona:o.persona,angle:o.angle,objective:o.objective,channel:o.channel};
+}
+function sanitize(input){
+  const d=input||{}, facts={asOf:date(d.asOf),closeDate:date(d.closeDate),metaThrough:date(d.metaThrough),googleThrough:date(d.googleThrough),markets:{}};
+  for(const k of ['batch','goal','registrations','approved','missingTrack','pendingEvaluation','reports','reportSlots','objections','reachedPrice','attributionCount'])facts[k]=numeric(d[k]);
+  for(const k of ['ليبيا','فلسطين','مصر','الخليج','السعودية','المغرب','اليمن']) {
+    const n=d.markets&&numeric(d.markets[k]);if(visible(n))facts.markets[k]=n;
+  }
+  return facts;
+}
+function check(f,day){
+  const warnings=[];
+  if(!f.asOf||!f.closeDate||!f.batch||!day)warnings.push('استكمل رقم الدفعة وتاريخَي اللقطة والإغلاق وتحقّق من تاريخ الجهاز.');
+  if(f.asOf&&day&&f.asOf>day)warnings.push('تاريخ اللقطة في المستقبل. راجع ساعة الجهاز والمصدر.');
+  if(f.asOf&&day&&f.asOf<day)warnings.push('لقطة سابقة. حدّث حالة التسجيل قبل أي قرار تشغيلي.');
+  if(!f.goal||f.registrations==null)warnings.push('بيانات التسجيل أو الهدف غير مكتملة.');
+  for(const [n,d,desc] of [['objections','reachedPrice','اعتراضات السعر'],['reports','reportSlots','تقارير المبيعات'],['attributionCount','registrations','إسناد الإيراد']]){
+    if(f[n]==null||f[d]==null||f[n]>f[d])warnings.push('راجع عدد '+desc+' ومقامه.');
+  }
+  if(f.registrations!=null&&Object.keys(f.markets).some(k=>f.markets[k]>f.registrations))warnings.push('ظهر عدد لسوق يتجاوز إجمالي التسجيلات. راجع نطاق العدّ.');
+  return warnings;
+}
+function brief(o){
+  const p=personas[o.persona],m=markets[o.market],hook=p.hooks[o.angle];
+  const brand='مؤسسة التدريبات العقلية',subject=o.objective==='enroll'?'الاستفسار عن شروط التسجيل':'الاستفسار عن الدفعة القادمة';
+  const cta=o.objective==='next'?m.cta.replace('خطوات البداية','خطوات البداية في الدفعة القادمة'):'تحقّق من أهلية التسجيل مع الفريق.';
+  if(o.objective==='support')return {hook:p.ask,assets:[
+    null,null,null,null,
+    m.hello+' هل ظهر لك اختيار المساق في حسابك؟ إذا كنت اخترته بالفعل فلا تُعد الخطوة. في أي مرحلة تحتاج المساعدة؟',
+    'الموضوع • التحقق من مساقك\n'+m.hello+' افتح حسابك وتحقّق من ظهور المساق الذي اخترته. إن لم يظهر، أخبرنا باسم الخطوة التي توقفت عندها دون إرسال كلمة المرور أو إيصال السداد.\n\nبعد طلب المساعدة فقط • هل ظهر المساق بعد مراجعة المشرف؟',
+    m.hello+' هل يناسبك الآن أن نراجع ظهور المساق في حسابك؟\nإن ظهر • هل تحتاج مساعدة في الخطوة التالية؟\nإن لم يظهر • سأطلب من المشرف مراجعة الربط بعد إذنك.\nعند رفض المتابعة • شكرًا لوقتك.']};
+  const intro=m.hello+' '+p.ask;
+  return {hook,assets:[
+    hook+'\n'+p.tip+'\n\n'+brand+' • '+m.pre+'\n'+cta,
+    'المشهد الأول • '+p.shot+'\nالصوت • '+hook+'\n\nالمشهد التالي • تطبيق الخطوة أمام الكاميرا دون بيانات شخصية.\nالصوت • '+p.tip+'\n\nالخاتمة • '+brand+'\n'+cta,
+    hook+'\n'+p.tip+'\n\nشاركنا اختيارك دون بيانات شخصية. ما الأكثر أهمية لك؟\n'+p.options,
+    hook+'\n'+brand+' • '+p.topic+'\n\nجرّب هذه الخطوة قبل أن تختار\n'+p.tip+'\n\nسؤال يساعدك على تحديد هدفك\n'+p.ask+'\nتختلف النتائج بحسب نقطة البداية والتطبيق.\n\n'+cta+'\nنص الزر • '+subject,
+    intro+'\nبعد الرد • '+m.ask+'\nإذا لم ترغب في المتابعة سنحترم رغبتك.',
+    'الرسالة الأولى • '+p.topic+'\n'+hook+'\n'+p.tip+'\n'+p.ask+'\n\nالرسالة التالية بعد الإذن • ما الذي لاحظته عند التجربة؟\n'+m.ask+'\n'+cta+'\nيمكنك طلب إيقاف المتابعة في أي وقت.',
+    m.hello+' هل الوقت مناسب؟\n'+p.ask+'\nبعد توضيح الهدف • '+p.tip+'\nلو سأل عن الرسوم • أراجع الشروط المعتمدة لبلدك قبل الرد. هل ترغب في المتابعة؟\nإن رفض • شكرًا لوقتك.']};
+}
+function audit(text){
+  if(typeof text!=='string'||!text.trim()||text.length>3500)return ['اختر نصًّا صالحًا من سطر إلى ٣٥٠٠ حرف.'];
+  const x=text.normalize('NFKC').replace(/[\u064B-\u065F\u0670\u0640\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ');
+  const alerts=[];
+  if(/[\d٠-٩۰-۹%٪$€£₪]|جنيه|ريال|دولار|شيكل|دينار|درهم|\b(?:egp|usd|aed|sar|lyd|ils)\b/i.test(x))alerts.push('احذف الأرقام والأسعار أو راجعها مع مسؤول الفرع خارج هذه الأداة.');
+  if(/مضمون|ضمان|نضمن|مكفول|حتما|اكيد هت|الكل ينجح|كل المتدربين|مهما كان|ضعف|خلال اسبوع|في اسبوع|تشفي|علاج|guarantee|guaranteed/i.test(x))alerts.push('احذف تعميم النتيجة أو الادعاء غير الموثّق.');
+  if(/خصم|مجانا?|تقسيط|اقساط|استرداد|تعويض|التعويض|سجل\s*الان|احجز|ادفع|فرصه اخيره|اخر فرصه|باب التسجيل مفتوح|فتحنا التسجيل|منحه|ادفع|اطلب الدفع|سدد الان/i.test(x))alerts.push('وعد تشغيلي أو دعوة تجارية تحتاج اعتمادًا منفصلًا.');
+  if(/https?:|www\.|[<>@]|(?:[a-z0-9-]+\.)+[a-z]{2,}|رابط الدفع/i.test(x))alerts.push('احذف الروابط وبيانات الاتصال وأي كود من المسودة.');
+  return alerts;
+}
+const roles=[
+  ['audit','Data Auditor','تدقيق البيانات',[]],
+  ['market','Market Researcher','بحث السوق',['audit']],
+  ['finance','Financial Analyst','التحصيل والإسناد',['audit']],
+  ['sales','Sales Analyst','المبيعات',['audit']],
+  ['education','Education Analyst','جاهزية التدريب',['audit']],
+  ['strategy','Marketing Strategist','الاستراتيجية',['market','finance','sales','education']],
+  ['media','Media Buyer','تخطيط الإنفاق',['finance','market','strategy']],
+  ['creative','Creative Strategist','الفكرة الإبداعية',['strategy','education']],
+  ['copy','Copywriter','كتابة المحتوى',['creative','sales']],
+  ['quality','Quality Reviewer','مراجعة الجودة',['copy','media','audit']],
+  ['ceo','CEO Advisor','قرار الإدارة',['quality','education','finance','sales']]
+];
+function plan(input,config,day=today()){
+  const f=sanitize(input),o=options(config),now=date(day),warnings=check(f,now);
+  const m=markets[o.market],p=personas[o.persona],pack=brief(o);
+  const n=f.markets[m.name],selected=pack.assets[o.channel];
+  const direct=o.channel>=4,halt=[];
+  if(o.objective==='enroll'){
+    if(warnings.length||!now||!f.asOf||!f.closeDate||now>f.closeDate||f.asOf>f.closeDate)halt.push('التسجيل متوقف أو غير متحقق. اختر الاستفسار عن دفعة قادمة أو مساندة المتدربين الحاليين.');
+    else halt.push('لا يوجد عرض تسجيل مؤرّخ ومعتمد من الفرع ضمن مصادر المختبر. استخدم مسار الاستفسار فقط.');
+  }
+  if(!selected)halt.push('المساندة مخصصة لقنوات التواصل المباشر فقط.');
+  if(o.objective==='support'&&(!f.batch||!now||!f.asOf||f.asOf!==now))halt.push('تحقّق من حالة الاشتراك اليوم قبل إعداد متابعة فردية.');
+  const missing=f.reportSlots!=null&&f.reports!=null&&f.reportSlots>=f.reports?f.reportSlots-f.reports:null;
+  const revenue='لا نحسب عائدًا إعلانيًا. نحتاج تحصيلًا صافيًا منسوبًا وإنفاقًا للفترة نفسها.';
+  const closed=f.closeDate&&now&&now>f.closeDate;
+  const lead=f.missingTrack>0?'افحص حالات غياب رابط المساق قبل أي تذكير جماعي.':'اختبر الوصول للمساق والتقييم بحساب تجريبي قبل المتابعة.';
+  const lines={
+    audit:[warnings.join(' ')||'اجتازت الأعداد المتاحة فحص النطاق. تبقى مطابقة مفاتيح الاشتراكات مستقلة.','آخر تغطية ظاهرة • Meta '+(f.metaThrough||'غير معلومة')+'، Google Ads '+(f.googleThrough||'غير معلومة')+'.'],
+    market:[n!=null&&n<=f.registrations?m.name+' • '+count(n)+' تسجيلًا، '+pct(n,f.registrations)+' من الإجمالي. ذلك يصف الحجم فقط.':m.name+' • لا تتوفر حصة موثوقة لهذا النطاق.'+(o.market==='GCC'?' الخليج يضم دولًا متعددة، ولا تمثله دولة بمفردها.':''),'اختبر فرضيتك مع عيّنة محادثات منزوعة الهوية. '+m.branch],
+    finance:['اعتماد المحاسب للدورة الأساسية • '+count(f.approved)+'. التسجيلات المنسوبة • '+count(f.attributionCount)+' من '+count(f.registrations)+'.',revenue],
+    sales:['اعتراض السعر • '+pct(f.objections,f.reachedPrice)+' في التقارير المتاحة. تغطية التقارير • '+pct(f.reports,f.reportSlots)+'.',missing===0?'راجع سبب الاعتراض قبل تغيير السعر.':'تحقّق من أيام العمل والتقارير الناقصة قبل تقييم الفريق أو اقتراح خصم.'],
+    education:['اشتراكات بلا رابط مساق • '+count(f.missingTrack)+'. اختيارات بانتظار التقييم • '+count(f.pendingEvaluation)+'.','الانتظار لا يثبت غياب المتدرب. راجع ظهور التقييم أولًا. مؤشر مقترح لهذا المسار • '+p.measure+'.'],
+    strategy:[p.who+' • '+objectives[o.objective]+'.',o.objective==='support'?'راجع الحالة في النظام قبل المساندة.':'فرضية للاختبار • عرض خطوة عملية في '+p.topic+' يساعد المهتم على تحديد احتياجه قبل مناقشة العرض.'],
+    media:['لا توجد توصية بتحويل الميزانية من حجم التسجيلات وحده.','ثبّت السوق والجمهور والموضع وفترة القياس. بدّل الافتتاحية وحدها، وقِس التحصيل ثم بدء التدريب والإتمام.'],
+    creative:[o.objective==='support'?'اسأل عن الخطوة التي توقف عندها المتدرب.':pack.hook,o.objective==='support'?'لا ترفق مطلب دفع أو حافز شراء.':'لقطة مقترحة • '+p.shot+'.'],
+    copy:[halt.length?'التوليد التجاري موقوف.':channels[o.channel][0]+' • '+(o.objective==='support'?'مساندة':channels[o.channel][1])+' • '+m.name,halt.length?halt[0]:'راجع النص في «الرسائل» قبل حفظ القرار.'],
+    quality:[halt.length?halt.join(' '):'الضوابط الآلية أولية. يلزم تدقيق بشري للمسودة النهائية.',direct?'اشترط الإذن وراجع سجل إيقاف المتابعة قبل أي تواصل.':'تحقّق من وجهة الرد وصلاحية العرض قبل أي نشر.'],
+    ceo:[lead,(closed?'انتهت المهلة الواردة في اللقطة. تحقّق من أي تمديد. ':'')+(warnings.length?'راجع حداثة البيانات والنطاق قبل اعتماد القرار.':'تجنّب تعديل الإنفاق حتى تكتمل مطابقة الإيراد.') ]
+  };
+  const runs=roles.map(([id,en,title,deps])=>({id,en,title,deps:deps.slice(),finding:lines[id][0],next:lines[id][1]}));
+  const key=[f.asOf||'unknown',f.batch||'unknown',o.market,o.persona,o.objective,o.angle?'B':'A',o.channel].join('/');
+  return {version,facts:f,config:o,day:now,key,halt,warnings,direct,roles:runs,draft:halt.length?'':selected};
+}
+const reasons={draft:'تحت المراجعة',accept:'مراجعة بشرية مسجّلة محليًا',reject:'أُعيدت للمراجعة',test:'نتيجة وصفية'};
+function inspect(run,message,checks={}){
+  const problems=run.halt.slice();
+  if(!problems.length)problems.push(...audit(message));
+  if(!problems.length){
+    if(checks.scope!==true)problems.push('تأكّد من السوق والغرض وحدود الوعود.');
+    if(run.direct&&checks.consent!==true)problems.push('لا يوجد إقرار بموافقة المستلم وأهليته للمتابعة.');
+    if(checks.review!==true)problems.push('بانتظار مراجعة النص النهائي.');
+  }
+  return {status:problems.length?'hold':'reviewed',issues:problems,publish:false};
+}
+const units=['EGP','LYD','ILS','USD','JOD','SAR','AED','KWD','BHD','QAR','OMR'];
+const series=['المؤهلون','مَن سددوا','بدأوا التدريب','أتمّوا التدريب','المقبوض','المسترد','الإنفاق المنسوب'];
+function compare(a,b,flags={}){
+  const fail=msg=>({ok:false,message:msg});
+  if(!units.includes(flags.unit))return fail('حدّد عملة واحدة تمت مراجعتها.');
+  if(flags.aligned!==true||flags.mature!==true||flags.reconciled!==true)return fail('راجع تطابق العينتين واكتمال المدة والإسناد المالي.');
+  const rows=[];
+  for(const row of [a,b]){
+    if(!Array.isArray(row)||row.length!==7||row.some(x=>typeof x!=='number'||!Number.isFinite(x)||x<0||x>1e9))return fail('أكمل الحقول بأرقام موجبة أو صفر.');
+    const [n,paid,start,complete,collected,refund,spend]=row;
+    if(!row.slice(0,4).every(safeInt)||n<10||n<paid||paid<start||start<complete||refund>collected||(!paid&&collected>0)||(paid>0&&!collected))return fail('راجع ترتيب أعداد المشاركين وقيم التحصيل والرد. الحد الأدنى للعرض عشرة مؤهّلين في كل مجموعة.');
+    const mult=['KWD','BHD','OMR','JOD'].includes(flags.unit)?1000:100;
+    const toMinor=v=>Math.round(v*mult);
+    if(row.slice(4).some(v=>Math.abs(toMinor(v)-v*mult)>.001))return fail('راجع عدد الكسور المسموح بها للعملة المختارة.');
+    const net=(toMinor(collected)-toMinor(refund))/mult;
+    rows.push({perLead:net/n,startRate:paid?start/paid:null,endRate:paid?complete/paid:null,perGraduate:complete>0?spend/complete:null,net});
+  }
+  return {ok:true,rows,unit:flags.unit,delta:rows[1].perLead-rows[0].perLead,conclusion:'فرق وصفي. لا يثبت السببية أو الدلالة الإحصائية، ولا يغيّر الميزانية.'};
+}
+const css=`
+.aqagent{--ag-i:var(--ink,#122d32);--ag-p:var(--paper,#fff);--ag-a:var(--accent,#065446);--ag-on:var(--inverse,#fff);--ag-t:var(--tint,#e7f5ef);--ag-m:var(--muted,#324b53);--ag-r:var(--rule,#b7cdc5);--ag-s:var(--edge,#617a75);--ag-f:var(--focus,#0058ac);--ag-b:var(--warning,#fff0d4);--ag-w:var(--warn,#552c03);color:var(--ag-i);font:inherit;font-size:1rem;font-size:max(17px,1rem);line-height:1.8;overflow-wrap:anywhere;direction:rtl;text-align:right;width:100%;min-width:0}
+.aqagent *{box-sizing:border-box;min-width:0}
+.aqagent .agbox,.aqagent .aghero,.aqagent .agmemo{background:var(--ag-p);border:1px solid var(--ag-r);border-radius:16px;padding:1em;margin:0 0 .72em;color:var(--ag-i)}
+.aqagent .aghero{background:var(--ag-t);border-color:var(--ag-a)}
+.aqagent .agline{display:flex;flex-wrap:wrap;gap:.56em;align-items:center;justify-content:space-between}
+.aqagent .aggrid,.aqagent .agcards,.aqagent .agbar,.aqagent .agfields{display:grid;gap:.68em;grid-template-columns:1fr}
+.aqagent .agbar{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 .8em;gap:.45em}
+.aqagent .agfields{grid-template-columns:repeat(2,minmax(0,1fr))}
+.aqagent .agcards{gap:.56em}
+.aqagent .agcards .agbox{margin:0}
+.aqagent p,.aqagent h2,.aqagent h3,.aqagent h4,.aqagent small{display:block;margin:.28em 0;color:inherit;font-size:1em;line-height:1.72}
+.aqagent p{white-space:pre-wrap}
+.aqagent h2{font-size:1.38em}
+.aqagent h3{font-size:1.13em}
+.aqagent h3,.aqagent .agtag{color:var(--ag-a);font-weight:770}
+.aqagent small,.aqagent .agmuted{color:var(--ag-m);font-size:.96em}
+.aqagent button,.aqagent select,.aqagent textarea,.aqagent input{font:inherit;background:var(--ag-p);color:var(--ag-i);border:1.5px solid var(--ag-s);border-radius:10px;display:block;padding:.48em .65em;line-height:1.6;min-height:46px;max-width:100%;width:100%;margin:0}
+.aqagent select{height:3.15em;min-height:3.15em;line-height:1.5;padding:.1em .55em;font-weight:600}
+.aqagent label{font:inherit;font-weight:650;display:block;margin:.12em 0;color:inherit}
+.aqagent label select,.aqagent label input{margin-top:.33em}
+.aqagent input[type=number]{direction:ltr;text-align:left}
+.aqagent .agcheck{display:flex;align-items:flex-start;gap:.58em;cursor:pointer;margin:.48em 0;font-weight:normal}
+.aqagent .agcheck input{appearance:auto;border-radius:4px;display:inline-block;min-width:1.3em;width:1.3em;height:1.3em;min-height:0;padding:0;margin:.23em 0 0;accent-color:var(--ag-a)}
+.aqagent textarea{height:auto;resize:vertical;min-height:8em;line-height:1.8;margin:.5em 0;font-weight:normal;direction:rtl}
+.aqagent button{font-weight:750;cursor:pointer}
+.aqagent button[aria-pressed=true],.aqagent button.aggo{background:var(--ag-a);border-color:var(--ag-a);color:var(--ag-on)}
+.aqagent .agline button{width:auto;flex:1 1 8em}
+.aqagent :focus-visible{outline:3px solid var(--ag-f);outline-offset:3px}
+.aqagent summary{cursor:pointer;font-weight:750;color:var(--ag-a);display:list-item;list-style:disclosure-closed}
+.aqagent details[open]>summary{list-style:disclosure-open}
+.aqagent .agmsg{margin:.68em 0;color:var(--ag-w);background:var(--ag-b);padding:.72em .85em;border-right:4px solid currentColor;border-radius:10px;white-space:pre-wrap}
+.aqagent .agmsg:empty,.aqagent [hidden]{display:none!important}
+.aqagent .agok{color:var(--ag-a);background:var(--ag-t)}
+.aqagent .agindex{font:700 .9em/1.4 Arial,sans-serif;color:var(--ag-m);direction:ltr;unicode-bidi:isolate;display:block}
+.aqagent .agreview{font:inherit;font-weight:700;background:var(--ag-t);color:var(--ag-a);padding:.45em .7em;border-radius:10px}
+@media(min-width:660px){.aqagent .aggrid,.aqagent .agcards{grid-template-columns:repeat(2,minmax(0,1fr))}.aqagent .agbar{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1100px){.aqagent .agcards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:410px){.aqagent .agbox,.aqagent .aghero{padding:.74em}.aqagent .agbar button{padding:.48em .3em}}
+@media(max-width:345px){.aqagent .agbar,.aqagent .agfields{grid-template-columns:1fr}}
+[data-large] .aqagent .agcards,[data-large] .aqagent .agfields{grid-template-columns:1fr}
+@media(prefers-color-scheme:dark){html:not([data-skin]) .aqagent{--ag-p:#132529;--ag-i:#fff;--ag-a:#9bf6d0;--ag-on:#0b2724;--ag-s:#b5c8c7;--ag-r:#637e7a;--ag-t:#163c36;--ag-m:#d1e8e6;--ag-b:#392606;--ag-w:#ffedc8;--ag-f:#ffda60}}
+@media print{.aqagent .agbar,.aqagent button{display:none!important}.aqagent .agbox,.aqagent .aghero{break-inside:avoid}}
+`;
+function mount(host,context){
+  if(!host||!host.ownerDocument||typeof host.appendChild!=='function')throw Error('A mount element is required.');
+  const doc=host.ownerDocument;
+  const clear=n=>{while(n.firstChild)n.removeChild(n.firstChild);};
+  function el(parent,tag,cls,txt){
+    const node=doc.createElement(tag);if(cls)node.className=cls;
+    if(txt!=null)node.textContent=txt;parent.appendChild(node);return node;
+  }
+  function button(parent,label,fn,cls){
+    const b=el(parent,'button',cls,label);b.type='button';b.addEventListener('click',fn);return b;
+  }
+  function select(parent,title,items,value,fn){
+    const label=el(parent,'label','',title),input=el(label,'select');
+    for(const [key,name] of items){const item=el(input,'option','',name);item.value=String(key);}
+    input.value=String(value);input.addEventListener('change',()=>fn(input.value));return input;
+  }
+  function checkbox(parent,title,state,fn){
+    const label=el(parent,'label','agcheck'),box=el(label,'input');box.type='checkbox';box.checked=state;
+    el(label,'span','',title);box.addEventListener('change',()=>fn(box.checked));return box;
+  }
+  const notice=(parent,txt='')=>{const n=el(parent,'div','agmsg',txt);n.setAttribute('role','status');return n;};
+  function status(node,value,ok=false){node.textContent=value;node.className=ok?'agmsg agok':'agmsg';}
+  const card=(parent,title,cls='agbox')=>{const c=el(parent,'div',cls);if(title)el(c,'h3','',title);return c;};
+  function textCopy(parent,content,label){
+    const c=el(parent,'label','',label),box=el(c,'textarea');box.readOnly=true;box.value=content;box.dir='auto';
+    const hint=notice(parent);
+    button(parent,'تحديد النص للنسخ',()=>{box.focus();box.select();status(hint,'انسخ النص المحدّد من متصفحك.',true);});
+  }
+  clear(host);
+  const root=el(host,'div','aqagent');root.dir='rtl';root.lang='ar';
+  el(root,'style','',css);
+  let state=options({}),source=sanitize(context),tab=0,experiment=blank(),memo=[],incoming=null;
+  const edits=new Map();
+  function blank(){return {rows:[series.map(()=>''),series.map(()=>'')],unit:'',aligned:false,mature:false,reconciled:false};}
+  const current=()=>plan(source,state);
+  const registry=[['market','السوق',Object.keys(markets).map(k=>[k,markets[k].name])],['persona','اهتمام المتدرب',Object.keys(personas).map(k=>[k,personas[k].name])],['objective','الغرض',Object.keys(objectives).map(k=>[k,objectives[k]])],['angle','فرضية الافتتاحية',[[0,'أ • تجربة الآن'],[1,'ب • مراجعة لاحقة']]]];
+  const head=el(root,'div','aghero'),summary=el(head,'span','agtag');
+  el(head,'h2','','فريق التسويق والتدريب');
+  el(head,'p','','محاكاة محلية لأدوار الفريق بقواعد وقوالب. لا اتصال بنموذج أثناء التصفح، ولا نشر أو إرسال أو تعديل ميزانية.');
+  const filters=el(head,'div','aggrid'),controls={};
+  const restore=(unit)=>{experiment=blank();experiment.unit=unit||'';};
+  function shift(k,val){
+    const old=state[k];state[k]=val;
+    if(k==='objective'&&val==='support'&&state.channel<4)state.channel=4;
+    if(k!=='angle'&&old!==val)restore();
+    incoming=null;draw();
+  }
+  registry.forEach(([k,title,list])=>{controls[k]=select(filters,title,list,state[k],v=>shift(k,k==='angle'?Number(v):v));});
+  const nav=el(root,'div','agbar'),panel=el(root,'div','agpanel');
+  nav.setAttribute('role','group');nav.setAttribute('aria-label','مسارات الفريق');
+  const bar=['مراجعة الفريق','الرسائل','تجربة أ و ب','سجلّ الجلسة'].map((t,i)=>button(nav,t,()=>go(i)));
+  function go(i){tab=i;draw();bar[i].focus();}
+  function log(entry){
+    const e={key:current().key,at:new Date().toISOString(),...entry};
+    memo.push(e);if(memo.length>50)memo.shift();
+    bar[3].textContent='سجلّ الجلسة ('+memo.length+')';
+  }
+  function overview(run){
+    const first=card(panel,'الأولوية المقترحة');
+    el(first,'p','',run.roles[10].finding+' '+run.roles[10].next);
+    if(run.halt.length)notice(first,run.halt.join('\n'));
+    else if(run.warnings.length)notice(first,run.warnings.join('\n'));
+    el(first,'small','','مصدر الأرقام حسب السياق • التسجيل والتقارير من Supabase، اعتماد السداد والإشراف من Airtable. اختلاف النطاق يمنع طرح المصدرين من بعضهما.');
+    button(first,'انتقل لمراجعة الرسالة',()=>go(1),'aggo');
+    const grid=el(panel,'div','agcards');
+    run.roles.forEach((r,i)=>{
+      const box=card(grid);
+      el(box,'span','agindex',String(i+1).padStart(2,'0')+'   /   '+r.en);
+      el(box,'h3','',r.title);el(box,'p','',r.finding);el(box,'small','',r.next);
+      if(r.deps.length)el(box,'small','agtag','يستند إلى '+r.deps.map(k=>run.roles.find(x=>x.id===k).title).join('، '));
+    });
+  }
+  function studio(run){
+    const base=card(panel,'مسار الرسالة');
+    const active=channels.map(([name,stage],index)=>[index,name+' • '+(state.objective==='support'?'مساندة':stage)]).filter(([i])=>state.objective!=='support'||i>=4);
+    select(base,'القناة والمرحلة',active,state.channel,v=>shift('channel',Number(v)));
+    el(base,'small','',markets[state.market].branch);
+    if(run.halt.length){notice(base,run.halt.join('\n'));return;}
+    el(base,'p','agtag',state.objective==='support'?'استفسار مباشر بعد التحقق من حالة المشترك.':'فرضية تحريرية • '+run.roles[7].finding);
+    const box=card(panel,'مراجعة المسودة');
+    el(box,'small','','النص قابل للتعديل. لا تُدخل بيانات شخصية أو أرقام تواصل. كل مسودة مستقلة بحسب السياق المختار.');
+    const draft=el(box,'textarea');
+    draft.setAttribute('aria-label','نص المسودة');draft.rows=7;draft.maxLength=3500;draft.autocomplete='off';
+    draft.value=edits.has(run.key)?edits.get(run.key):run.draft;
+    const review=notice(box),checks={},targets=[];
+    const update=()=>{
+      const verdict=inspect(current(),draft.value,checks);
+      status(review,verdict.issues.join('\n')||'اكتملت المراجعة المحلية. لا يتضمن القرار صلاحية نشر.',verdict.status==='reviewed');
+      return verdict;
+    };
+    function agree(k,name){targets.push(checkbox(box,name,false,v=>{checks[k]=v;update();}));}
+    agree('scope','راجعت السوق والهدف وحذف الوعود غير الموثقة والبيانات الشخصية.');
+    if(run.direct)agree('consent','راجعت حالة المستلم وإذن التواصل وعدم وجود طلب إيقاف.');
+    agree('review','قرأت النسخة النهائية وراجعت ملاءمتها قبل إحالتها للمسؤول.');
+    function changed(){
+      edits.set(run.key,draft.value);
+      targets.forEach(x=>{x.checked=false;});Object.keys(checks).forEach(k=>delete checks[k]);update();
+    }
+    draft.addEventListener('input',changed);
+    const buttons=el(box,'div','agline');
+    button(buttons,'تسجيل المراجعة',()=>{
+      if(update().status!=='reviewed')return;
+      log({status:'accept',text:draft.value});
+      targets.forEach(x=>{x.checked=false;});Object.keys(checks).forEach(k=>delete checks[k]);
+      status(review,'حُفظ القرار في سجلّ الجلسة. لم يُرسل شيء.',true);
+    },'aggo');
+    button(buttons,'إعادة للتحرير',()=>{log({status:'reject',flags:audit(draft.value)});changed();status(review,'سُجّل طلب المراجعة. عدّل المسودة ثم راجعها من جديد.');});
+    button(buttons,'استعادة القالب',()=>{draft.value=run.draft;changed();});
+    update();
+  }
+  function trial(run){
+    if(run.halt.length||state.objective==='support'){
+      const panelBox=card(panel,'اختبار رسائل الاستفسار');
+      notice(panelBox,'التجربة للمقارنة بين افتتاحيتين للاستفسار عن دفعة قادمة. لا تُستخدم لمتابعة المتدربين أو دعوة تسجيل.');
+      button(panelBox,'فتح مسار الاستفسار',()=>shift('objective','next'));
+      return;
+    }
+    const intro=card(panel,'افتتاحيتان لإعلان واحد');
+    el(intro,'p','','ابدأ بتوزيع عشوائي غير متداخل. ثبّت الإعلان والسوق والشرائح والموضع وفترة الملاحظة. غيّر السؤال الأول فقط.');
+    el(intro,'small','','الأرقام هنا للإدخال اليدوي في تجربة مستقلة. لا تُضاف إلى بيانات الدفعة. أي تغيير للسوق أو المسار يمسح الأرقام.');
+    const pair=el(panel,'div','aggrid');
+    const formBox=el(panel,'div','agbox');
+    const result=el(panel,'div','agbox');result.setAttribute('aria-live','polite');
+    const datum=s=>s.trim()!==''?Number(s):null;
+    function renderResult(){
+      const c=compare(experiment.rows[0].map(datum),experiment.rows[1].map(datum),experiment);
+      clear(result);
+      if(!c.ok){notice(result,c.message);return;}
+      const out=el(result,'div','aggrid');
+      c.rows.forEach((x,i)=>{
+        const block=card(out,i?'المجموعة ب':'المجموعة أ','aghero');
+        el(block,'p','','صافي التحصيل لكل مؤهّل • '+num(x.perLead)+' '+c.unit);
+        el(block,'small','','بدء التدريب بين المسدّدين • '+pct(x.startRate,1));
+        el(block,'small','','الإتمام بين المسدّدين • '+pct(x.endRate,1));
+        el(block,'small','','إنفاق الإعلان لكل متدرب أتمّ التدريب • '+(x.perGraduate==null?'غير متاح':num(x.perGraduate)+' '+c.unit));
+      });
+      const diff=c.delta===0?'صافي التحصيل لكل مؤهّل متساوٍ في المجموعتين.':'فارق صافي التحصيل لكل مؤهّل لصالح '+(c.delta>0?'ب':'أ')+' • '+num(Math.abs(c.delta))+' '+c.unit;
+      el(result,'p','agtag',diff);el(result,'p','',c.conclusion);
+      const msg=notice(result);
+      button(result,'تسجيل نتيجة المقارنة',()=>{
+        log({status:'test',comparison:diff,rows:experiment.rows.map(r=>r.map(datum)),unit:c.unit});
+        status(msg,'حُفظت النتيجة الوصفية مؤقتًا في سجلّ الجلسة.',true);
+      });
+    }
+    personas[state.persona].hooks.forEach((h,a)=>{
+      const item=card(pair,a?'الرسالة ب':'الرسالة أ');
+      el(item,'p','',h);el(item,'small','','راجع المقطع نفسه في إعلان «الرسائل».');
+      const inputs=el(item,'div','agfields');
+      series.forEach((name,i)=>{
+        const label=el(inputs,'label','',name),input=el(label,'input');
+        input.type='number';input.min='0';input.max='1000000000';input.step=i<4?'1':'0.001';
+        input.inputMode=i<4?'numeric':'decimal';input.autocomplete='off';
+        input.setAttribute('aria-label',(a?'ب • ':'أ • ')+name);input.value=experiment.rows[a][i];
+        input.addEventListener('input',()=>{experiment.rows[a][i]=input.value;renderResult();});
+      });
+    });
+    select(formBox,'العملة الموحّدة',[['','اختر العملة']].concat(units.map(k=>[k,k])),experiment.unit,v=>{experiment.unit=v;renderResult();});
+    for(const [key,label] of [['aligned','العينتان من نفس الدولة والفترة والعملة، بتوزيع مستقل وقناة واحدة.'],['mature','اكتملت مدة التحصيل والتدريب والاسترداد بالتساوي.'],['reconciled','راجعت المطابقة مع اعتماد المالية والإسناد الإعلاني للمجموعتين.']])checkbox(formBox,label,experiment[key],v=>{experiment[key]=v;renderResult();});
+    button(formBox,'مسح أرقام التجربة',()=>{restore();draw();});renderResult();
+  }
+  const exportMemory=()=>JSON.stringify({version,internalOnly:true,history:memo},null,2);
+  function history(run){
+    const note=card(panel,'قرارات هذه الجلسة');
+    el(note,'p','','تُحفظ آخر خمسين مراجعة في الذاكرة المؤقتة حتى إزالة الأداة أو إغلاق الصفحة. لحفظها انسخ الملخّص إلى مساحة داخلية مصرّح بها.');
+    if(!memo.length)el(note,'p','agtag','لم تُسجّل قرارات محلية بعد.');
+    else {
+      const all=el(note,'details');el(all,'summary','','فتح ملخّص السجلّ');
+      textCopy(all,exportMemory(),'نسخة داخلية للقراءة فقط');
+      memo.slice().reverse().forEach(item=>{
+        const box=card(panel,reasons[item.status]);
+        el(box,'span','agindex',item.key+' · '+item.at);
+        el(box,'p','',item.text||item.comparison||(item.flags||[]).join(' • ')||'مراجعة تحريرية مطلوبة.');
+      });
+    }
+    const bridge=card(panel,'مراجعة مستقلة من الخادم');
+    el(bridge,'small','','اختياري. يحتاج تشغيل الأداة المنفصلة على خادم موثوق. لا تُدخل مفاتيح وصول أو سجلات شخصية. لا ينتقل قرار الاعتماد من الخادم إلى هذه الصفحة.');
+    if(run.halt.length){notice(bridge,run.halt.join('\n'));return;}
+    const req=el(bridge,'details');el(req,'summary','','عرض مدخلات التشغيل المجمّعة');
+    textCopy(req,JSON.stringify({facts:source,config:state},null,2),'للاستخدام الداخلي وفق صلاحية البيانات');
+    const label=el(bridge,'label','','ألصق ملف نتيجة التشغيل للمراجعة'),field=el(label,'textarea');
+    field.maxLength=26000;field.placeholder='JSON';field.autocomplete='off';
+    const msg=notice(bridge);
+    button(bridge,'تحقّق من السياق واعرض النتيجة',()=>{
+      try{
+        incoming=readModelResult(JSON.parse(field.value),run);field.value='';draw();
+      }catch(_){incoming=null;status(msg,'ملف غير صالح أو غير مطابق لتاريخ اللقطة والسياق، أو فيه نص يحتاج حذف بيانات خاصة.');}
+    });
+    if(incoming){
+      el(bridge,'p','agreview','ملاحظات مستوردة • لا يُثبت شكل الملف مصدره. راجع المحتوى قبل الاستخدام.');
+      for(const r of incoming){
+        const item=el(bridge,'details');el(item,'summary','',r.title);
+        el(item,'p','',r.note);el(item,'small','',r.recommendation);
+      }
+      const copy=incoming.find(r=>r.id==='copy'),qa=incoming.find(r=>r.id==='quality');
+      if(copy&&copy.verdict==='review'&&qa.verdict==='review'&&!audit(copy.recommendation).length&&incoming.every(r=>r.verdict==='review')){
+        button(bridge,'تحميل مقترح المحرّر كمسودة غير معتمدة',()=>{edits.set(run.key,copy.recommendation);go(1);});
+      }else notice(bridge,'توجد ملاحظة إيقاف. راجع النتائج قبل إعداد مسودة جديدة.');
+    }
+  }
+  function draw(){
+    const run=current();
+    summary.textContent='الدفعة '+(source.batch||'غير محددة')+' • لقطة '+(source.asOf?'\u2066'+source.asOf+'\u2069':'غير مؤرخة');
+    for(const k of Object.keys(controls))controls[k].value=String(state[k]);
+    controls.angle.disabled=state.objective==='support';
+    bar.forEach((item,i)=>item.setAttribute('aria-pressed',String(i===tab)));
+    clear(panel);[overview,studio,trial,history][tab](run);
+  }
+  draw();
+  return {
+    update(next){source=sanitize(next);edits.clear();incoming=null;restore();draw();},
+    destroy(){edits.clear();memo=[];restore();incoming=null;clear(root);if(root.parentNode===host)host.removeChild(root);},
+    exportMemory
+  };
+}
+function readModelResult(input,run){
+  if(!input||input.version!==version||input.key!==run.key||input.day!==run.day||run.halt.length||
+    JSON.stringify(sanitize(input.facts))!==JSON.stringify(run.facts)||!Array.isArray(input.roles)||input.roles.length!==roles.length)throw Error('Cannot match result');
+  return input.roles.map((r,i)=>{
+    if(!r||r.id!==roles[i][0]||!['hold','review'].includes(r.verdict))throw Error('Invalid role or verdict');
+    for(const field of ['note','recommendation']){
+      const s=r[field];
+      if(typeof s!=='string'||!s.trim()||s.length>850||/[<>@]|https?:|www\.|\bsk-|\brec[A-Za-z0-9]{14}|[\u202A-\u202E\u2066-\u2069]/i.test(s)||/[0-9٠-٩۰-۹]{7}/.test(s.replace(/[+,.\-()\s]/g,'')))throw Error('Unsafe output');
+    }
+    return {id:r.id,title:roles[i][2],verdict:r.verdict,note:r.note,recommendation:r.recommendation};
+  });
+}
+return Object.freeze({mount,plan,audit,inspect,compare,readModelResult,sanitize,version,options});
+});
+
+;(function(){
+"use strict";
+window.renderDirector=function(host,tiles){
+const pick=k=>tiles.find(r=>r.area===k&&r.market==='*'&&Number(r.batch)===151)||{};
+const d=pick('director').payload, o=pick('education').payload, f=pick('finance').payload;
+if(!d||!o||!f){host.textContent='ملف التشغيل غير مكتمل. حدّث الصفحة أو راجع بيانات المصادر.';return}
+const s=o.supervision,z=o.selections;
+const n=x=>x==null?'—':Number(x).toLocaleString('en-US',{maximumFractionDigits:2}),pct=(x,y)=>x==null||!y?'—':n(100*x/y)+'%';
+const day=x=>x?String(x).slice(0,10).split('-').reverse().join('/'):'—';
+const stamp=x=>x?new Date(x).toLocaleString('en-GB',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',day:'numeric',month:'numeric',year:'numeric'}):'—';
+const add=(p,t,txt,cls)=>{const e=document.createElement(t);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;p.appendChild(e);return e};
+const shell=add(host,'div',null,'aqdesk');
+add(shell,'style',`
+.aqdesk{color:var(--ink);line-height:1.8;font-size:1rem;overflow-wrap:anywhere;min-width:0}
+.aqdesk .board{padding:1rem 0}.aqdesk .board[hidden]{display:none!important}
+.aqdesk .choose{display:flex;gap:7px;flex-wrap:wrap;margin:.65rem 0}.aqdesk .choose button{margin:2px;flex:1 1 auto;padding:9px 12px;font-size:1rem;cursor:pointer;border-radius:10px;min-height:47px;color:var(--ink);background:var(--paper);border:1px solid var(--edge)}
+.aqdesk .choose button[aria-pressed=true]{color:var(--inverse);background:var(--accent)}
+.aqdesk .box28{background:var(--paper);border:1px solid var(--rule);border-radius:17px;padding:1rem;margin:0 0 .9rem;min-width:0}
+.aqdesk .box28 h3{font-size:1.16rem;line-height:1.6;color:var(--accent);margin:0 0 .42rem}
+.aqdesk .box28 p{margin:.35rem 0}.aqdesk .box28 bdi{font-weight:750}.aqdesk .box28 small{display:block;color:var(--muted);font-size:.9rem}
+.aqdesk .warn28{background:var(--warning);color:var(--warn);padding:.75rem;border-radius:10px;margin:.65rem 0;line-height:1.8}
+.aqdesk .cells{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));margin-bottom:1rem}
+.aqdesk .tile28{background:var(--tint);border:1px solid var(--rule);border-radius:14px;padding:.9rem}
+.aqdesk .tile28 strong{font-size:1.8rem;line-height:1.48;color:var(--accent);direction:ltr;text-align:right;display:block}
+.aqdesk .note28{padding:.82rem 0;border-bottom:1px solid var(--rule)}.aqdesk .note28:last-child{border:none}.aqdesk .note28 b{display:block;color:var(--accent)}
+.aqdesk .bar28{background:var(--rule);height:9px;margin:.2rem 0 .85rem;border-radius:6px;overflow:hidden}
+.aqdesk .bar28 i{display:block;height:100%;background:var(--accent)}.aqdesk .row28{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;align-items:baseline}
+@media(max-width:520px){.aqdesk .cells{grid-template-columns:1fr 1fr;gap:6px}.aqdesk .tile28{font-size:.93rem;padding:.65rem}.aqdesk .tile28 strong{font-size:1.39rem}.aqdesk .box28{padding:.8rem}.aqdesk .choose button{flex:1 1 42%;font-size:.96rem;padding:.42rem}}
+`);
+const menu=add(shell,'div',null,'choose'), names=['قرارات اليوم','التدريب والأدوار','المالية والقياس','الأسواق والمبيعات','فريق التسويق'];
+const boards=names.map(()=>add(shell,'div',null,'board')),btns=names.map((label,i)=>{let el=add(menu,'button',label);el.type='button';el.onclick=()=>select(i);return el});
+const box=(p,h)=>{let b=add(p,'section',null,'box28');add(b,'h3',h);return b};
+const line=(p,t)=>add(p,'p',t),tip=(p,t)=>add(p,'div',t,'warn28');
+const row=(p,key,val)=>{let r=add(p,'div',null,'row28');add(r,'span',key);add(r,'bdi',val);return r};
+const stat=(p,x)=>{const y=add(p,'div',null,'cells');x.forEach(([h,a,b])=>{let e=add(y,'div',null,'tile28');add(e,'div',h);add(e,'strong',a);add(e,'small',b)})};
+const note=(p,h,t)=>{let r=add(p,'div',null,'note28');add(r,'b',h);line(r,t)};
+const bar=(p,name,x,y)=>{row(p,name,n(x)+'  ·  '+pct(x,y));let rail=add(p,'div',null,'bar28');add(rail,'i').style.width=Math.max(0,Math.min(100,100*x/y||0))+'%'};
+const [home,edu,finance,sales,lab]=boards;
+const total=s.missing_selection+s.role_sync_failed-s.failed_without_selection;
+let top=box(home,'الدفعة '+d.batch+'  ·  أين نبدأ؟');
+add(top,'small','توقيت القاهرة   •   آخر قراءة للتسجيل '+stamp(d.readAt)+'   •   الإشراف '+stamp(pick('education').observed_at));
+if([d.readAt,pick('education').observed_at,pick('finance').observed_at].some(k=>!k||Date.now()-Date.parse(k)>86400000))tip(top,'قراءة واحدة على الأقل أقدم من يوم. راجع تواريخ التحديث قبل اتخاذ قرار.');
+line(top,'آخر تاريخ تسجيل وارد '+day(d.through)+'، وأول محاضرة '+day(d.firstLecture)+'، ونهاية المهلة '+day(d.closeDate)+'.');
+stat(home,[['التسجيلات الرسمية',n(d.registrations),'حتى '+day(d.through)],['تحقيق الهدف',pct(d.registrations,d.goal),'المتبقي '+n(Math.max(0,d.goal-d.registrations))],['اعتماد المحاسب',n(f.approved),'الدورة الأساسية'],['مراجعة الإشراف',n(total),'بعد إزالة التداخل']]);
+let q=box(home,'قائمة العمل حسب الأولوية');
+note(q,'١  ·  تقنية المنصّة  /  '+n(s.role_sync_failed)+' حالة فشل','ابدأ بقراءة سجل آخر خطأ. افحص حسابًا تجريبيًا وتتبع ظهور المساق بعد تعديل الدور. لا تُعد الإرسال جماعيًا.');
+note(q,'٢  ·  الإشراف  /  '+n(s.missing_selection)+' سجلًا بلا رابط مساق','ابدأ بالأقدم. مرّ أكثر من يوم على تغيير الحالة في '+n(s.missing_older_24h)+' منها. تتداخل '+n(s.failed_without_selection)+' حالات مع فشل الدور.');
+note(q,'٣  ·  المالية  /  '+n(f.finance_review_unique)+' حالة للمراجعة','راجع المبلغ والعملة وتاريخ الحركة مع المحاسب. يظل اعتماد الاشتراك قائمًا لحين التسوية.');
+let ref=box(home,'أثر أيام المهلة على الرصيد');
+bar(ref,'حتى '+day(d.mainClose),d.early,d.goal);bar(ref,'الإجمالي بعد المهلة المرصودة',d.registrations,d.goal);line(ref,'دخل '+n(d.grace)+' تسجيلًا بعد الإغلاق الأساسي. لا تثبت المقارنة وحدها أن التمديد سبب الزيادة.');
+(d.history||[]).forEach(([t,x])=>row(ref,day(t),n(x)));
+let track=box(edu,'مسار الاشتراك الأساسي');
+bar(track,'رابط مساق في الإشراف',s.has_selection_link,s.approved);bar(track,'تحديث الدور مسجّل كناجح',s.role_sync_done,s.approved);
+row(track,'فشل تحديث الدور',n(s.role_sync_failed));row(track,'بلا نتيجة للدور',n(s.role_sync_unreported));row(track,'فشل مع مساق مرتبط',n(s.failed_with_selection));row(track,'فشل بلا رابط',n(s.failed_without_selection));
+tip(track,'اتفاق عدد المعتمدين في مصدرين لا يثبت تطابق كل اشتراك. الاختيارات الحالية سجلات مستقلة وقد يختلف عددها عن عدد الروابط.');
+let e=box(edu,'التقييم الأولي  /  '+n(z.current)+' اختيارًا حاليًا');
+for(const [h,v] of [['بانتظار التقييم',z.pending_evaluation],['منها القرآن',z.pending_quran],['منها اللغات',z.pending_languages],['لا تتطلب تقييمًا',z.not_required],['مراجعة العمر',z.age_gate_closed],['لم يظهر رابط للتقييم في الحقل المفحوص',z.pending_without_url],['حالة المزامنة معلّقة في جدول الاختيارات',z.wp_status_pending]])row(e,h,n(v));
+note(e,'اختبار التقنية','تحقّق من مفتاح الاختيار الثابت بدل نص الحالة المترجم. طابق معرّف المنصة الرقمي قبل تجربة تغيير الدور. التحقق النهائي من داخل حساب اختبار على المنصة.');
+let f1=box(finance,'اعتماد الاشتراك والتحصيل');
+add(f1,'small','تاريخ مراجعة المالية '+stamp(pick('finance').observed_at));
+row(f1,'المعتمد',n(f.approved));row(f1,'دون مبلغ موجب',n(f.missing_positive_amount));row(f1,'عملة ناقصة',n(f.missing_currency));row(f1,'مؤشر آخر أو تاريخ',n(f.review_other));
+tip(f1,'لا يُحسب العائد. تغطية الإسناد '+n(d.attributionCount)+' من '+n(d.registrations)+'، وتتبّع مبالغ التسجيل وعملاتها في Supabase يغطي '+n(d.pricedCount)+' سجلًا. تُعتمد حركة التحصيل من دفتر المالية.');
+let c=box(finance,'مقارنة آخر قراءة لكل مصدر');
+Object.entries(d.sources||{}).forEach(([k,v])=>note(c,k==='airtable'?'Airtable':'المنصة',stamp(v.captured)+'  ·  بعد استبعاد المرفوض '+n(v.net)+'  ·  المعتمد '+n(v.approved)));
+line(c,'تختلف لحظة القراءة ونطاق الدفعة وحالة الاعتماد. لا تمثل الفروق وحدها مديونيات.');
+row(c,'آخر تاريخ Meta',day(d.metaThrough));row(c,'آخر صف Google Ads',day(d.googleThrough));
+let m=box(sales,'تغطية التقارير خلال المهلة حتى '+day(d.reportUntil));
+bar(m,'التقارير الواردة من '+n(d.reportSlots),d.reports,d.reportSlots);
+bar(m,'اعتراضات من '+n(d.reachedPrice)+' عرض سعر',d.objections,d.reachedPrice);
+note(m,'المتابعة','راجع '+n(d.reportSlots-d.reports)+' خانة مع جدول العمل قبل تقييم الفريق. افصل اعتراض القيمة عن توقيت الدفع. راقب التحصيل بعد فترة متابعة واحدة لكل مجموعة.');
+let markets=box(sales,'التسجيلات حسب السوق');add(markets,'small','نعرض حتى 24 سوقًا بها عشرة تسجيلات فأكثر. النسبة من إجمالي الدفعة.');
+Object.entries(d.markets||{}).sort((a,b)=>b[1]-a[1]).forEach(([x,v])=>bar(markets,x,v,d.registrations));
+if(f.nominal){let money=box(finance,'المبالغ الاسمية المسجّلة بالعملة');
+line(money,'تغطية '+n(f.nominal.displayed)+' سجلًا. حُجبت مجموعات صغيرة تشمل '+n(f.nominal.hidden)+' سجلات. لا تُجمع العملات أو تُعامل كصافي تحصيل.');
+f.nominal.currencies.forEach(t=>row(money,t.currency+'  ·  '+n(t.records)+' سجل',n(t.approved_nominal)))}
+let agentHandle;
+function select(idx){boards.forEach((p,i)=>{p.hidden=i!==idx;btns[i].setAttribute('aria-pressed',String(i===idx))});
+if(idx===4&&!agentHandle)agentHandle=window.AqAgents.mount(lab,{...d,approved:f.approved,missingTrack:s.missing_selection,pendingEvaluation:z.pending_evaluation})}
+select(0);return {destroy(){if(agentHandle)agentHandle.destroy();shell.remove()}};
+};
+})();
+</script>
+<script>
+(function(){
+'use strict';
+const SERVER='https://vrrpkgcghtcfyfilwwzs.supabase.co',PUB='sb_publishable_R_Eeql_At_TFGhJ_DchDHA_Dc3SrPdw',BATCH=151;
+const $=id=>document.getElementById(id),view=$('content'),note=$('notice'),logout=$('exit');
+const areas={director:'الإدارة',education:'الإشراف والتدريب',finance:'المالية',marketing:'التسويق',sales:'المبيعات',branch:'الفرع'};
+const items={wp_roles:'ربط صلاحية المتدرب',payment_checks:'مراجعة السداد',missing_tracks:'اختيار المساق',verification:'التحقق من المصادر',late_reports:'تقارير متأخرة',ads:'تغطية الإعلان',market_test:'اختبار السوق',creative:'مراجعة المحتوى',launch:'التحقق من الموعد',assessment:'التقييم',reconciliation:'مطابقة السجلات'};
+const events={started:'بدأ العمل',verified:'تم التحقق',followup:'تحتاج متابعة',blocked:'توجد عقبة',reopened:'أُعيد فتح المهمة',draft:'مسودة',reviewed:'تمت المراجعة',declined:'لم يُعتمد'};
+const allowed={director:Object.keys(items),education:['wp_roles','missing_tracks','assessment','verification'],finance:['payment_checks','reconciliation','verification'],marketing:['ads','market_test','creative','launch'],sales:['late_reports','verification','reconciliation'],branch:['market_test','late_reports','verification','missing_tracks']};
+const has=(obj,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(obj,k);
+const invite=v=>/^[0-9a-f]{64}$/.test(v);
+const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(v);
+const cleanMarket=s=>typeof s==='string'&&/^[a-zA-Z\u0621-\u064A\u066E-\u06D3 \-]{1,64}$/.test(s);
+const el=(p,tag,cls='',text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;p.appendChild(e);return e;};
+const say=(m='',good=false)=>{note.textContent=m;note.className=good?'good':'';if(m)note.focus();};
+const button=(p,text,fn,main=false)=>{const b=el(p,'button',main?'gbtn main':'gbtn',text);b.type='button';b.addEventListener('click',fn);return b;};
+const P=(p,s)=>el(p,'p','',s),small=(p,s)=>el(p,'small','gnote',s),title=(p,s)=>el(p,'h2','gsub',s);
+function input(p,name,type,cap){
+  const l=el(p,'label','gl',name),i=el(l,'input');i.type=type;i.required=true;i.autocomplete='off';i.autocapitalize='none';i.spellcheck=false;i.dir='ltr';i.maxLength=cap;i.setAttribute('autocorrect','off');return i;
+}
+function check(p,name){const l=el(p,'label','gcheck'),i=el(l,'input');i.type='checkbox';i.required=true;el(l,'span','',name);return i;}
+function select(p,name,options){
+  const s=el(el(p,'label','gl',name),'select');
+  for(const [id,label] of options)el(s,'option','',label).value=id;
+  return s;
+}
+function invitation(p){
+  const i=input(p,'رمز تفعيل العضوية الخاص','password',128);
+  i.minLength=64;i.pattern='[0-9a-f]{64}';i.title='64 خانة من الحروف الإنجليزية الصغيرة a إلى f والأرقام. لا تضع مسافات.';
+  return i;
+}
+let session=null,generation=0,busy=false,deadline=0,timer=0,widget=null,abort=new AbortController();
+const failure=(kind)=>Object.assign(new Error('Request failed'),{kind});
+function fresh(g){if(g!==generation)throw failure('stale');}
+function clear(){
+  if(widget&&typeof widget.destroy==='function'){try{widget.destroy();}catch(_){}}
+  widget=null;
+  for(const i of view.querySelectorAll('input,textarea'))i.value='';
+  if($('manualSecret'))$('manualSecret').textContent='';
+  view.textContent='';
+}
+function start(wide=false){
+  clear();say();view.className=wide?'':'narrow';logout.hidden=!session;
+  return el(view,'div',wide?'ghero':'gbox');
+}
+function card(tag,heading){
+  const box=start();el(box,'div','gkey',tag);el(box,'h1','gtitle',heading);return box;
+}
+function headers(token){
+  const h={apikey:PUB,'Content-Type':'application/json'};
+  if(token)h.Authorization='Bearer '+token;
+  return h;
+}
+async function revoke(token){
+  if(!token)return true;
+  try{
+    const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),6500);
+    try{
+      const r=await fetch(SERVER+'/auth/v1/logout?scope=local',{method:'POST',headers:headers(token),credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',redirect:'error',signal:stop.signal,keepalive:true});
+      return r.ok;
+    }finally{clearTimeout(timer);}
+  }catch(_){return false;}
+}
+function lock(text='أُقفلت الجلسة.',quiet=false){
+  const token=session&&session.token;
+  generation++;abort.abort();abort=new AbortController();session=null;busy=false;clearTimeout(timer);deadline=0;logout.hidden=true;clear();say();
+  if(!quiet){login(false);say(text,true);}
+  const g=generation;
+  if(token)revoke(token).then(ok=>{if(!quiet&&!ok&&g===generation&&!session&&!busy)say('أُغلقت الجلسة على الجهاز. تعذّر تأكيد إلغائها على الخادم.');});
+}
+function idle(active){
+  if(!session)return;
+  const now=Date.now();
+  if((deadline&&now>=deadline)||now>=session.end){lock('انتهت الجلسة. سجّل الدخول مجددًا.');return;}
+  if(active||!deadline)deadline=now+900000;
+  clearTimeout(timer);timer=setTimeout(()=>idle(false),Math.max(1,Math.min(deadline,session.end)-now));
+}
+function remember(data,verified=false){
+  if(!data||typeof data.access_token!=='string'||!Number.isFinite(data.expires_in)||data.expires_in<45)throw failure('expired');
+  session={token:data.access_token,end:Date.now()+(Math.min(3600,data.expires_in)-25)*1000,mfa:verified};
+  deadline=0;idle(true);logout.hidden=false;
+}
+async function api(g,path,body,kind='private'){
+  fresh(g);
+  if(kind!=='public'&&(!session||Date.now()>=session.end))throw failure('expired');
+  if(path.startsWith('/rest/')&&(!session||!session.mfa))throw failure('expired');
+  const h=headers(kind==='public'?null:session.token);
+  if(path==='/rest/v1/aqi_activity')h.Prefer='return=minimal';
+  const task=new AbortController(),signal=abort.signal,stop=()=>task.abort(),timeout=setTimeout(stop,20000);
+  signal.addEventListener('abort',stop,{once:true});
+  try{
+    const r=await fetch(SERVER+path,{method:body===undefined?'GET':'POST',headers:h,body:body===undefined?undefined:JSON.stringify(body),credentials:'omit',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer',signal:task.signal});
+    fresh(g);
+    if(!r.ok){
+      if(r.status===429)throw failure('rate');
+      if(kind!=='public'&&r.status===401)throw failure('expired');
+      throw failure(r.status>=500?'network':kind);
+    }
+    if(r.status===204||path==='/rest/v1/aqi_activity')return null;
+    const data=await r.json();fresh(g);return data;
+  }finally{clearTimeout(timeout);signal.removeEventListener('abort',stop);}
+}
+async function run(work,error){
+  if(busy)return;
+  busy=true;const g=generation;
+  for(const b of view.querySelectorAll('button'))b.disabled=true;
+  view.setAttribute('aria-busy','true');say('جارٍ التحقّق…',true);
+  try{
+    await work(g);
+  }catch(e){
+    if(g!==generation)return;
+    if(e.kind==='expired'){lock('تعذّر التحقق من الجلسة. سجّل الدخول مجددًا.');return;}
+    say(e.kind==='rate'?'محاولات متقاربة. انتظر قليلًا قبل إعادة المحاولة.':error);
+  }finally{
+    if(g===generation){busy=false;for(const b of view.querySelectorAll('button'))b.disabled=false;view.removeAttribute('aria-busy');}
+  }
+}
+function submit(p,label,task,error){
+  const b=el(p,'button','gbtn main',label);b.type='submit';
+  p.addEventListener('submit',e=>{e.preventDefault();if(p.reportValidity())run(task,error);});
+}
+function login(signup){
+  const box=card('مساحة الفريق • الدفعة 151',signup?'إنشاء حساب بدعوة':'تسجيل الدخول');
+  small(box,signup?'يتطلّب الحساب تأكيد البريد ثم تطبيق التحقق ورمز العضوية. احتفظ بالرمز لإعادة إدخاله بعد تسجيل الدخول.':'استخدم بريد العمل وكلمة مرور حسابك. تحتاج إلى تطبيق تحقق قبل عرض البيانات.');
+  const form=el(box,'form');form.autocomplete='off';
+  const email=input(form,'البريد الإلكتروني','email',254),pass=input(form,'كلمة المرور','password',256);
+  email.inputMode='email';
+  if(signup){
+    pass.minLength=15;small(form,'اختر عبارة مرور فريدة من 15 حرفًا أو أكثر.');
+    const twice=input(form,'تأكيد كلمة المرور','password',256),secret=invitation(form);
+    small(form,'نفحص تنسيق الرمز هنا فقط. يتحقق الخادم من صلاحيته بعد الخطوة الثانية.');
+    check(form,'أطلب إنشاء حساب بهذا البريد وإرسال رسالة التأكيد إن تطلبت إعدادات الحساب ذلك.');
+    submit(form,'تأكيد إنشاء الحساب',async g=>{
+      if(!invite(secret.value)||pass.value!==twice.value||pass.value.trim().length<15)throw failure('form');
+      const data={email:email.value.trim(),password:pass.value};
+      secret.value='';pass.value='';twice.value='';
+      // Confirmation only. No code exchange or tokens in redirect fragments.
+      const verifier=crypto.getRandomValues(new Uint8Array(64));
+      const digest=await crypto.subtle.digest('SHA-256',verifier);verifier.fill(0);
+      data.code_challenge=btoa(String.fromCharCode(...new Uint8Array(digest))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');data.code_challenge_method='s256';
+      const r=await api(g,'/auth/v1/signup?redirect_to='+encodeURIComponent(location.origin+location.pathname),data,'public');
+      fresh(g);data.password='';
+      if(r&&r.access_token)await revoke(r.access_token);
+      fresh(g);login(false);say('راجع بريد العمل لتأكيد الحساب عند وصول الرسالة، ثم سجّل الدخول من هنا. التفعيل النهائي يتطلب رمز العضوية بعد التحقق الثنائي.',true);
+    },'لم يكتمل الطلب. راجع تطابق كلمة المرور وتنسيق الرمز. إن سبق لك التسجيل استخدم تسجيل الدخول.');
+  }else{
+    submit(form,'متابعة إلى التحقق',async g=>{
+      const data={email:email.value.trim(),password:pass.value};pass.value='';
+      const s=await api(g,'/auth/v1/token?grant_type=password',data,'public');fresh(g);data.password='';
+      remember(s);
+      try{
+        const u=await api(g,'/auth/v1/user');fresh(g);
+        if(!u.email_confirmed_at)throw failure('expired');
+        const verified=(u.factors||[]).filter(x=>x.status==='verified');
+        const factors=verified.filter(x=>x.factor_type==='totp'&&uuid(x.id)).map(x=>x.id);
+        if(factors.length)verify(factors);
+        else if(verified.length)lock('هذا الحساب يحتاج طريقة تحقق أخرى. تواصل مع مسؤول الحساب.');
+        else enroll();
+      }catch(e){if(g===generation)lock('تأكّد من تأكيد البريد وصلاحية الحساب قبل المتابعة.');}
+    },'تعذّر الدخول. تأكّد من الاتصال والبريد وكلمة المرور وتأكيد البريد أولًا.');
+  }
+  const foot=el(box,'div','gafter');button(foot,signup?'لديّ حساب بالفعل':'لديّ دعوة لإنشاء حساب',()=>login(!signup));
+  small(foot,'لا تُحفظ بيانات الجلسة في تخزين المتصفح. تحديث الصفحة يتطلب إعادة الدخول.');
+}
+function enroll(){
+  const p=card('الخطوة الثانية','إعداد تطبيق التحقق');
+  P(p,'افتح تطبيق المصادقة على هاتفك واختر إضافة حساب بمفتاح يدوي يعتمد على الوقت. لا تشارك المفتاح مع أي شخص.');
+  button(p,'إظهار مفتاح الإعداد الخاص بي',()=>run(async g=>{
+    const r=await api(g,'/auth/v1/factors',{factor_type:'totp',issuer:'Aqleeat'});fresh(g);
+    if(!uuid(r.id)||!r.totp||typeof r.totp.secret!=='string'||!/^[A-Z2-7]{16,128}=*$/i.test(r.totp.secret))throw failure('invalid');
+    verify([r.id],r.totp.secret);r.totp.secret='';r.totp.qr_code='';r.totp.uri='';
+  },'تعذّر تهيئة التطبيق. راجع إعدادات التحقق مع المسؤول قبل المحاولة مجددًا.'),true);
+}
+function verify(ids,key){
+  const box=card('الخطوة الثانية','رمز تطبيق التحقق');
+  if(key){
+    P(box,'سمِّ الحساب في تطبيقك «التدريبات العقلية» وأدخل المفتاح التالي كرمز يعتمد على الوقت. لا تستخدم مفتاح الإعداد كرمز للعضوية.');
+    const code=el(box,'code','',key);code.id='manualSecret';key=null;
+    const toggle=button(box,'إخفاء المفتاح',()=>{code.hidden=!code.hidden;toggle.textContent=code.hidden?'إظهار المفتاح':'إخفاء المفتاح';});toggle.id='secretToggle';
+  }
+  const form=el(box,'form');form.autocomplete='off';
+  const picker=ids.length>1?select(form,'تطبيق التحقق',ids.map((id,i)=>[id,'التطبيق '+(i+1)+' · '+id.slice(-4)])):null;
+  const pin=input(form,'رمز من ستة أرقام','text',6);pin.inputMode='numeric';pin.pattern='[0-9٠-٩۰-۹]{6}';
+  submit(form,'تأكيد الرمز',async g=>{
+    const id=picker?picker.value:ids[0];if(!ids.includes(id))throw failure('invalid');
+    const code=pin.value.replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)&15));pin.value='';
+    const route='/auth/v1/factors/'+id;
+    const challenge=await api(g,route+'/challenge',{});fresh(g);
+    if(!uuid(challenge.id))throw failure('invalid');
+    const r=await api(g,route+'/verify',{challenge_id:challenge.id,code});fresh(g);
+    remember(r,true);
+    await load(g);
+  },'تعذّر التحقق. تأكّد من ضبط ساعة الهاتف وجرّب رمزًا جديدًا.');
+}
+function claim(){
+  const box=card('بريد مؤكد • تحقق ثنائي','تفعيل العضوية');
+  P(box,'لا توجد صلاحيات معروضة لهذا الحساب. أدخل رمز العضوية المخصص لك لمرة واحدة. إذا سبق تفعيله، راجع مسؤول الصلاحيات.');
+  const form=el(box,'form'),token=invitation(form);
+  check(form,'أؤكد أن الرمز مخصّص لهذا الحساب وأرغب في تفعيل عضويتي.');
+  submit(form,'تفعيل العضوية',async g=>{
+    const invitation=token.value;token.value='';
+    if(!invite(invitation))throw failure('invalid');
+    const ok=await api(g,'/rest/v1/rpc/aqi_claim',{invitation});
+    fresh(g);if(ok!==true)throw failure('claim');
+    await load(g,true);
+  },'لم يتأكد التفعيل. حدّث الصلاحيات أولًا. إذا بقيت الصفحة كما هي، تحقق من الرمز مع المسؤول.');
+  button(el(box,'div','gafter'),'تحديث الصلاحيات',reload);
+}
+const number=n=>typeof n==='number'&&Number.isFinite(n)&&n>=0;
+const num=n=>number(n)?n.toLocaleString('en-US',{maximumFractionDigits:3}):'غير متاح';
+const qty=n=>Number.isSafeInteger(n)?num(n):'غير متاح';
+const ratio=(a,b)=>number(a)&&number(b)&&b>0?num(Math.round(a/b*10000)/100)+'%':'غير متاح';
+const day=d=>typeof d==='string'&&/^20\d\d-\d\d-\d\d$/.test(d)?d:'غير متاح';
+function stamp(d){
+  if(typeof d!=='string'||!Number.isFinite(Date.parse(d)))return 'غير متاح';
+  try{return new Date(d).toLocaleString('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})+' • القاهرة';}catch(_){return new Date(d).toISOString().slice(0,16);}
+}
+function pair(p,label,value){
+  const row=el(p,'div','gline');el(row,'span','',label);el(row,'bdi','',value);
+}
+function metrics(p,data){
+  const row=el(p,'div','gfacts');
+  for(const [k,v] of data){const tile=el(row,'div','gmetric');el(tile,'span','',k);el(tile,'bdi','',v);}
+}
+function details(p,text){
+  const d=el(p,'details','log');el(d,'summary','',text);return d;
+}
+const warn=(p,text)=>el(p,'div','gwarning',text);
+const areaName=t=>areas[t.area]+(t.area==='branch'?' • '+t.market:'');
+function tile(p,t){
+  const b=el(p,'div','gbox'),d=t.payload,a=t.area;
+  title(b,areaName(t));small(b,'وقت القراءة • '+stamp(t.observed_at));
+  if(a==='director'){
+    metrics(b,[['التسجيلات',qty(d.registrations)],['من الهدف',ratio(d.registrations,d.goal)],['حتى الإغلاق الأصلي',qty(d.early)],['بعد الإغلاق الأصلي',qty(d.grace)]]);
+    pair(b,'الهدف',qty(d.goal));pair(b,'آخر يوم مشمول',day(d.through));pair(b,'الإغلاق الأصلي',day(d.mainClose));pair(b,'آخر تسجيل في الإعدادات',day(d.closeDate));pair(b,'أول لقاء في الإعدادات',day(d.firstLecture));
+    if(d.datesConfirmed!==true)warn(b,'المواعيد لم تُؤكَّد. لا تستخدمها كإذن للتسجيل أو الإعلان.');
+    small(b,'التسجيل يختلف في النطاق عن الاعتماد المالي. لا تطرح أحدهما من الآخر.');
+  }else if(a==='marketing'){
+    metrics(b,[['التسجيلات',qty(d.registrations)],['ذات مفتاح إسناد',qty(d.attributionCount)]]);
+    pair(b,'تغطية التسجيل',day(d.through));pair(b,'إنفاق Meta حتى',day(d.metaThrough));pair(b,'Google Ads حتى',day(d.googleThrough));
+    if(d.datesConfirmed!==true)warn(b,'تحتاج مواعيد الدفعة إلى تأكيد قبل أي دعوة تسجيل.');
+    small(b,'غياب بيانات الإنفاق لا يعني صفرًا. لا نحسب عائدًا من التسجيل وحده.');
+    const mk=details(b,'الأسواق المعروضة حسب التسجيل');
+    Object.entries(d.markets||{}).filter(([market,n])=>cleanMarket(market)&&n>=10&&Number.isSafeInteger(n)).sort((x,y)=>y[1]-x[1]).slice(0,24).forEach(([market,n])=>pair(mk,market,qty(n)));
+  }else if(a==='sales'){
+    metrics(b,[['التقارير الواردة',qty(d.reports)],['خانات متوقعة',qty(d.reportSlots)],['تغطية التقارير',ratio(d.reports,d.reportSlots)],['اعتراض على السعر',ratio(d.objections,d.reachedPrice)]]);
+    pair(b,'التقارير حتى',day(d.through));pair(b,'عروض السعر',qty(d.reachedPrice));pair(b,'الاعتراضات',qty(d.objections));
+    small(b,'راجع أيام العمل قبل تقييم التغطية. الاعتراض لا يعني رفض الشراء.');
+  }else if(a==='branch'){
+    metrics(b,[['التسجيلات',d.registrations>=10?qty(d.registrations):'محجوب أو غير متاح'],['حتى يوم',day(d.through)]]);
+    small(b,'مجموعات التسجيل الصغيرة لا تُعرض.');
+  }else if(a==='finance'){
+    metrics(b,[['سداد معتمد',qty(d.approved)],['للمراجعة',qty(d.finance_review_unique)]]);
+    pair(b,'دون مبلغ موجب',qty(d.missing_positive_amount));pair(b,'عملة ناقصة',qty(d.missing_currency));pair(b,'مراجعة أخرى',qty(d.review_other));
+    small(b,'هذه حالات مراجعة ضمن الدورة الأساسية. لا تخصمها تلقائيًا من الاعتمادات.');
+    const n=d.nominal;
+    if(n&&Array.isArray(n.currencies)){
+      const curr=details(b,'المبالغ الاسمية لكل عملة');
+      small(curr,'وقت القراءة • '+stamp(n.asOf));
+      pair(curr,'سجلات معروضة',qty(n.displayed));pair(curr,'سجلات محجوبة لصغر المجموعة',qty(n.hidden));pair(curr,'حالة التحصيل جارية',qty(n.inProgress));
+      warn(curr,'لا تجمع العملات. هذه قيم معتمدة اسمية وقد تشمل تحويلًا مسجّلًا بالدولار. لا تمثل صافي النقد المقبوض أو العائد.');
+      for(const x of n.currencies.slice(0,60)){
+        if(!x||typeof x.currency!=='string'||!/^[A-Z]{3}$/.test(x.currency)||!Number.isSafeInteger(x.records)||x.records<10||!number(x.approved_nominal))continue;
+        pair(curr,x.currency+' • '+qty(x.records)+' سجل',num(x.approved_nominal));
+      }
+    }
+  }else if(a==='education'){
+    const s=d.supervision||{},z=d.selections||{};
+    metrics(b,[['معتمد في الإشراف',qty(s.approved)],['دون رابط مساق',qty(s.missing_selection)],['مزامنة دور متعثرة',qty(s.role_sync_failed)],['اختيارات تنتظر التقييم',qty(z.pending_evaluation)]]);
+    pair(b,'تغيّرت الحالة منذ أكثر من يوم بلا رابط',qty(s.missing_older_24h));pair(b,'ربط الدور مكتمل',qty(s.role_sync_done));pair(b,'حالة دور غير مبلّغ عنها',qty(s.role_sync_unreported));
+    const sep=details(b,'فحص المساق والتقييم');pair(sep,'اختيارات حالية',qty(z.current));pair(sep,'حقل المزامنة معلّق',qty(z.wp_status_pending));pair(sep,'تقييم معلّق دون رابط في الحقل',qty(z.pending_without_url));pair(sep,'لا يحتاج تقييمًا',qty(z.not_required));pair(sep,'بانتظار مراجعة العمر',qty(z.age_gate_closed));
+    small(b,'حالة دور المتدرب منفصلة عن حالة اختيار المساق. جرّب مسارًا تعليميًا قبل أي تذكير.');
+  }
+}
+const tileOK=t=>!!t&&t.batch===BATCH&&has(areas,t.area)&&t.payload&&typeof t.payload==='object'&&!Array.isArray(t.payload)&&(t.area==='branch'?cleanMarket(t.market):t.market==='*');
+function logs(tiles,history){
+  const box=el(view,'div','gbox gafter');
+  title(box,'سجلّ مهام الفريق');
+  small(box,'تُضاف كل حركة بعد التأكيد. لا تتغيّر أرقام الدفعة ولا تُرسل رسائل ولا تُنفّذ المهمة من هذا السجل.');
+  const form=el(box,'form'),fields=el(form,'div','ggrid');
+  const picked=select(fields,'النطاق',tiles.map((t,i)=>[String(i),areaName(t)])),item=select(fields,'المهمة',[]),event=select(fields,'الإجراء',Object.entries(events));
+  const ok=check(form,'راجعت النطاق والمهمة والإجراء. أفهم أن إضافة الحركة ستُحفظ في السجل دون خيار حذف هنا.');
+  function setItems(){ok.checked=false;item.textContent='';for(const k of allowed[tiles[Number(picked.value)].area])el(item,'option','',items[k]).value=k;}
+  picked.addEventListener('change',setItems);setItems();
+  for(const s of [item,event])s.addEventListener('change',()=>{ok.checked=false;});
+  submit(form,'إضافة الحركة إلى السجل',async g=>{
+    const t=tiles[Number(picked.value)];
+    if(!t||!ok.checked||!allowed[t.area].includes(item.value)||!has(events,event.value))throw failure('invalid');
+    ok.checked=false;
+    await api(g,'/rest/v1/aqi_activity',{batch:BATCH,area:t.area,market:t.market,item_code:item.value,event_code:event.value});fresh(g);
+    await load(g,false,'سُجّلت الحركة وحدّثنا قائمة المهام.');
+  },'تعذّر تأكيد الإضافة. حدّث السجل وتحقّق من آخر حركة قبل تكرار الطلب.');
+  const list=details(box,'آخر الحركات المسموح بها');
+  let n=0;
+  for(const row of history){
+    if(!row||!has(items,row.item_code)||!has(events,row.event_code)||!tiles.some(t=>t.area===row.area&&t.market===row.market))continue;
+    pair(list,areaName(row)+' • '+items[row.item_code]+' • '+events[row.event_code],stamp(row.happened_at));n++;
+  }
+  if(!n)small(list,'لا توجد حركات معروضة.');
+  list.open=true;
+}
+function reload(){return run(load,'تعذّر التحديث. أعد المحاولة.');}
+async function load(g,claimed=false,message=''){
+  fresh(g);const wait=card('الصلاحيات','جارٍ تحميل الملخص');
+  const tryAgain=()=>{const c=card('مساحة الفريق','تعذّر قراءة البيانات');small(c,'تم إخفاء الملخص السابق لضمان استخدام أحدث صلاحيات الحساب.');button(c,'إعادة المحاولة',reload,true);};
+  let tiles,history;
+  try{
+    tiles=await api(g,'/rest/v1/aqi_tiles?select=batch,area,market,observed_at,payload&batch=eq.151');fresh(g);
+    if(!Array.isArray(tiles)||!tiles.every(tileOK))throw failure('shape');
+    if(!tiles.length){
+      if(!claimed)claim();else{const c=card('العضوية','تم قبول الرمز');small(c,'لا تتوفر بطاقات بعد. حدّث الصلاحيات أو راجع المسؤول.');button(c,'تحديث الصلاحيات',reload);}
+      return;
+    }
+    history=await api(g,'/rest/v1/aqi_activity?select=area,market,happened_at,item_code,event_code&batch=eq.151&order=happened_at.desc&limit=50');fresh(g);
+    if(!Array.isArray(history))throw failure('shape');
+  }catch(e){
+    if(g!==generation)return;
+    if(e.kind==='expired'){lock('انتهت الجلسة. سجّل الدخول مجددًا.');return;}
+    tryAgain();
+    if(message)say('قُبلت الحركة، لكن تعذّر تحديث السجل. تحقّق منه قبل التكرار.');
+    if(claimed)say('قُبل التفعيل، لكن تعذّر تحميل الملخص. حدّث الصلاحيات.');
+    return;
+  }
+  const heading=start(true);el(heading,'div','gkey','الدفعة 151 • تحقق ثنائي');el(heading,'h1','gtitle','متابعة الفريق');
+  small(heading,'البيانات بحسب صلاحية حسابك. يختلف تاريخ التغطية عن وقت القراءة.');button(el(heading,'div','gafter'),'تحديث البيانات والصلاحيات',reload);
+  const rank=Object.keys(areas);
+  tiles.sort((a,b)=>rank.indexOf(a.area)-rank.indexOf(b.area));
+  const grid=el(view,'div','ggrid'),branches=tiles.filter(t=>t.area==='branch');
+  const main=tiles.filter(t=>t.area!=='branch');
+  main.forEach(t=>tile(grid,t));
+  if(branches.length===1)tile(grid,branches[0]);
+  if(branches.length>1){
+    const box=el(grid,'div','gbox');title(box,'الأسواق المتاحة');
+    const branch=select(box,'اختر الفرع',branches.map((t,i)=>[String(i),t.market]));
+    const panel=el(box,'div','gafter');
+    function market(){panel.textContent='';tile(panel,branches[Number(branch.value)]);}
+    market();branch.addEventListener('change',market);
+  }
+  logs(tiles,history);
+  if(tiles.some(t=>t.area==='director')){
+    const host=el(view,'div');host.id='directorBox';view.insertBefore(host,grid);
+    try{widget=window.renderDirector&&window.renderDirector(document.getElementById('directorBox'),tiles);}
+    catch(_){host.textContent='';warn(host,'تعذّر عرض أدوات الإدارة الإضافية.');}
+  }
+  if(message)say(message,true);
+}
+logout.addEventListener('click',()=>lock('أُغلقت الجلسة على الجهاز وطُلب إلغاء جلسة الدخول الحالية.'));
+$('skin').addEventListener('change',()=>{document.documentElement.dataset.skin=$('skin').value;});
+for(const k of ['pointerdown','keydown','touchstart','wheel','input'])document.addEventListener(k,e=>{if(e.isTrusted&&!document.hidden)idle(true);},{passive:true,capture:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&$('manualSecret')){$('manualSecret').hidden=true;$('secretToggle').textContent='إظهار المفتاح';}idle(false);});
+window.addEventListener('focus',()=>idle(false));
+window.addEventListener('pagehide',()=>lock('',true));
+window.addEventListener('pageshow',e=>{if(e.persisted)lock('أعد تسجيل الدخول لفتح اللوحة.');});
+const returned=location.search||location.hash;
+if(returned)try{history.replaceState(null,'',location.pathname);}catch(_){}
+if(window.top!==window.self||!window.isSecureContext||typeof crypto==='undefined'||!crypto.subtle||!PUB.startsWith('sb_publishable_')){
+  card('مساحة الفريق','الدخول غير متاح');say('استخدم رابط HTTPS المباشر بعد اكتمال إعداد خدمة الدخول.');
+}else{
+  login(false);
+  if(returned)say('راجع نتيجة تأكيد البريد. سجّل الدخول بكلمة مرور حسابك للمتابعة.',true);
+}
+})();
+</script></body></html>
