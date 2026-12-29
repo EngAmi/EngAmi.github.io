@@ -575,10 +575,10 @@ bar(m,'التقارير الواردة من '+n(d.reportSlots),d.reports,d.repor
 bar(m,'اعتراضات من '+n(d.reachedPrice)+' عرض سعر',d.objections,d.reachedPrice);
 note(m,'المتابعة','راجع '+n(d.reportSlots-d.reports)+' خانة مع جدول العمل قبل تقييم الفريق. افصل اعتراض القيمة عن توقيت الدفع. راقب التحصيل بعد فترة متابعة واحدة لكل مجموعة.');
 let markets=box(sales,'التسجيلات حسب السوق');add(markets,'small','نعرض حتى 24 سوقًا بها عشرة تسجيلات فأكثر. النسبة من إجمالي الدفعة.');
-Object.entries(d.markets||{}).sort((a,b)=>b[1]-a[1]).forEach(([x,v])=>bar(markets,x,v,d.registrations));
+Object.entries(d.markets||{}).filter(([key,v])=>!/[<>]/.test(key)&&Number.isSafeInteger(v)&&v>=10).sort((a,b)=>b[1]-a[1]).forEach(([x,v])=>bar(markets,x,v,d.registrations));
 if(f.nominal){let money=box(finance,'المبالغ الاسمية المسجّلة بالعملة');
 line(money,'تغطية '+n(f.nominal.displayed)+' سجلًا. حُجبت مجموعات صغيرة تشمل '+n(f.nominal.hidden)+' سجلات. لا تُجمع العملات أو تُعامل كصافي تحصيل.');
-f.nominal.currencies.forEach(t=>row(money,t.currency+'  ·  '+n(t.records)+' سجل',n(t.approved_nominal)))}
+f.nominal.currencies.filter(r=>/^[A-Z]{3}$/.test(r.currency)&&Number.isSafeInteger(r.records)&&r.records>=10&&Number.isFinite(r.approved_nominal)&&r.approved_nominal>0).forEach(t=>row(money,t.currency+'  ·  '+n(t.records)+' سجل',n(t.approved_nominal)))}
 let agentHandle;
 function select(idx){boards.forEach((p,i)=>{p.hidden=i!==idx;btns[i].setAttribute('aria-pressed',String(i===idx))});
 if(idx===4&&!agentHandle)agentHandle=window.AqAgents.mount(lab,{...d,approved:f.approved,missingTrack:s.missing_selection,pendingEvaluation:z.pending_evaluation})}
@@ -598,7 +598,7 @@ const allowed={director:Object.keys(items),education:['wp_roles','missing_tracks
 const has=(obj,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(obj,k);
 const invite=v=>/^[0-9a-f]{64}$/.test(v);
 const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(v);
-const cleanMarket=s=>typeof s==='string'&&/^[a-zA-Z\u0621-\u064A\u066E-\u06D3 \-]{1,64}$/.test(s);
+const cleanMarket=s=>typeof s==='string'&&/^[a-zA-Z\u0621-\u065F\u0670\u066E-\u06D3 \-]{1,64}$/.test(s);
 const el=(p,tag,cls='',text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;p.appendChild(e);return e;};
 const say=(m='',good=false)=>{note.textContent=m;note.className=good?'good':'';if(m)note.focus();};
 const button=(p,text,fn,main=false)=>{const b=el(p,'button',main?'gbtn main':'gbtn',text);b.type='button';b.addEventListener('click',fn);return b;};
