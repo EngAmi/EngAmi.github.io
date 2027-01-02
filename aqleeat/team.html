@@ -64,7 +64,34 @@ body{margin:0;font:500 18px/1.8 Tahoma,Arial,sans-serif;color:var(--ink);backgro
 <body>
 <header id="top"><strong>التدريبات العقلية</strong><a href="./">العودة للّوحة</a><div class="actions"><select aria-label="ألوان العرض" id="skin"><option value="light">فاتح</option><option value="dark">داكن</option><option value="contrast">تباين أعلى</option></select><button id="exit" type="button" hidden class="gbtn">تسجيل الخروج</button></div></header>
 <main class="page"><div id="notice" role="status" tabindex="-1" aria-live="polite"></div><div id="content" class="narrow"></div><noscript>يتطلب الدخول تشغيل JavaScript في متصفح حديث.</noscript><div id="under">الدفعة 151 · بيانات مجمّعة حسب الصلاحية · قفل بعد 15 دقيقة من عدم الاستخدام</div></main>
-<script>/* Aqleeat • Arabic decision workspace | dependency-free, browser + Node */
+<script>(function(root) {
+'use strict';
+const count=x=>Number.isSafeInteger(x)&&x>=0;
+const iso=t=>typeof t==='string'&&/^20\d\d-\d\d-\d\d$/.test(t)&&Number.isFinite(Date.parse(t))&&new Date(t).toISOString().slice(0,10)===t;
+function cairo() {
+ try{const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+ return ['year','month','day'].map(k=>parts.find(x=>x.type===k).value).join('-')}catch(_){return ''}
+}
+function windowState(d,today=cairo()){
+ const good=d.datesConfirmed===true&&[today,d.closeDate,d.firstLecture,d.mainClose,d.asOf].every(iso)&&d.mainClose<=d.closeDate&&d.asOf<=today;
+ if(!good)return {phase:'المواعيد تحتاج تأكيدًا',reason:'راجع تاريخ الدفعة وساعة الجهاز قبل اعتماد الأرقام.',allow:false};
+ const until=new Date(Math.min(Date.parse(d.closeDate),Date.parse(today)-86400000)).toISOString().slice(0,10);
+ const missing=!iso(d.through)||d.through<until, future=iso(d.through)&&(d.through>today||d.through>d.closeDate);
+ const phase=today>d.closeDate?'بعد مهلة التسجيل':today===d.closeDate?'آخر يوم في المهلة حسب الجدول':today>=d.firstLecture?'بدأ موعد التدريب والمهلة مستمرة':today>d.mainClose?'مهلة التسجيل':'التسجيل الأساسي';
+ const reason=future?'تاريخ التغطية غير متسق مع الموعد.':missing?'التغطية غير مؤكدة حتى '+until.split('-').reverse().join('/')+'. تحقّق من الأيام الناقصة قبل اعتماد الإجمالي.':d.asOf<today?'هذه قراءة سابقة. راجع حالة التسجيل على المنصة.':today>d.closeDate?'انقضى الموعد المسجّل. راجع تسوية المصادر قبل اعتماد النتيجة النهائية.':'الأرقام مرحلية. راجع إتاحة التسجيل على المنصة قبل توجيه العملاء.';
+ return {phase,reason,missing,allow:!missing&&!future&&today<=d.closeDate&&d.asOf===today};
+}
+function proof(s,z){
+ if(!s||!z||![s.approved,s.matched_pairs,s.confirmed_links,s.has_selection_link,s.missing_selection,s.failed_without_selection,s.failed_with_selection,s.role_sync_failed,s.role_sync_done,s.role_sync_unreported,s.linked_role_success,s.linked_role_unknown,s.outside_approved,s.missing_older_24h,z.current].every(count))return null;
+ const a=s.approved,l=s.confirmed_links,m=s.missing_selection,u=s.linked_role_unknown,y=s.linked_role_success,f=s.failed_with_selection,b=s.failed_without_selection;
+ if(!a||a!==s.matched_pairs||l!==s.has_selection_link||l+m!==a||l+s.outside_approved!==z.current||y+u+f!==l||b>m||s.missing_older_24h>m||f+b!==s.role_sync_failed||s.role_sync_done<y||s.role_sync_unreported<u||s.role_sync_done+s.role_sync_failed+s.role_sync_unreported!==a)return null;
+ return {ready:y,unknown:u,failed:f,missing:m,both:b,priority:m+f,pending:a-y,onlyMissing:m-b};
+}
+const api={proof,windowState,cairo};
+if(typeof module==='object')module.exports=api;else root.AqChecks=api;
+})(typeof window==='object'?window:null);
+
+;/* Aqleeat • Arabic decision workspace | dependency-free, browser + Node */
 (function(root,factory){
   'use strict';
   var api=factory();
@@ -506,17 +533,31 @@ return Object.freeze({mount,plan,audit,inspect,compare,readModelResult,sanitize,
 
 ;(function(){
 "use strict";
-window.renderDirector=function(host,tiles){
+window.renderDirector=function(host,tiles,work){
 const pick=k=>tiles.find(r=>r.area===k&&r.market==='*'&&Number(r.batch)===151)||{};
 const d=pick('director').payload, o=pick('education').payload, f=pick('finance').payload;
 if(!d||!o||!f){host.textContent='ملف التشغيل غير مكتمل. حدّث الصفحة أو راجع بيانات المصادر.';return}
 const s=o.supervision,z=o.selections;
-const n=x=>x==null?'—':Number(x).toLocaleString('en-US',{maximumFractionDigits:2}),pct=(x,y)=>x==null||!y?'—':n(100*x/y)+'%';
+const n=x=>x==null||!Number.isFinite(Number(x))?'—':Number(x).toLocaleString('en-US',{maximumFractionDigits:2}),pct=(x,y)=>x==null||!y?'—':n(100*x/y)+'%';
 const day=x=>x?String(x).slice(0,10).split('-').reverse().join('/'):'—';
 const stamp=x=>x?new Date(x).toLocaleString('en-GB',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',day:'numeric',month:'numeric',year:'numeric'}):'—';
 const add=(p,t,txt,cls)=>{const e=document.createElement(t);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;p.appendChild(e);return e};
 const shell=add(host,'div',null,'aqdesk');
 add(shell,'style',`
+.aqdesk .ribbon02{display:flex;height:16px;border-radius:6px;overflow:hidden;margin:.9em 0}
+.aqdesk .key02{display:inline-block;width:.85rem;height:.85rem;border-radius:3px;margin-inline-end:.55em;border:1px solid var(--ink)}
+.aqdesk .band0{background:#197560}.aqdesk .band1{background:#dfa537}.aqdesk .band2{background:#a62d39}.aqdesk .band3{background:#4e639f}
+.aqdesk .task02{cursor:pointer;border:1px solid var(--edge);background:var(--tint);color:var(--ink);font:inherit;font-weight:700;min-height:46px;width:auto;border-radius:10px;padding:.42em .8em;margin:.4em 0;max-width:100%;white-space:normal}
+.aqdesk .filters02{display:flex;gap:6px;flex-wrap:wrap}
+.aqdesk .filters02 button{flex:auto;padding:.36em .62em;margin:0}
+.aqdesk .task02[aria-pressed=true],.aqdesk .task02:hover{color:var(--inverse);background:var(--accent)}
+.aqdesk .row28{padding:.2em 0}
+.aqdesk bdi{direction:ltr}
+.aqdesk .row28>span{min-width:0}
+.aqdesk .note28 .task02{font-size:.94rem}
+
+.aqdesk summary{cursor:pointer;font-weight:bold;color:var(--accent);padding:6px 0}
+@media(max-width:550px){.aqdesk .board{padding:.38em 0}.aqdesk .box28{padding:.78em}.aqdesk .choose{gap:3px}.aqdesk .choose button{padding:.35em;min-height:44px}.aqdesk .cells{margin-bottom:.6rem}.aqdesk .tile28 small{font-size:.85rem}.aqdesk .tile28{line-height:1.55}}
 .aqdesk{color:var(--ink);line-height:1.8;font-size:1rem;overflow-wrap:anywhere;min-width:0}
 .aqdesk .board{padding:1rem 0}.aqdesk .board[hidden]{display:none!important}
 .aqdesk .choose{display:flex;gap:7px;flex-wrap:wrap;margin:.65rem 0}.aqdesk .choose button{margin:2px;flex:1 1 auto;padding:9px 12px;font-size:1rem;cursor:pointer;border-radius:10px;min-height:47px;color:var(--ink);background:var(--paper);border:1px solid var(--edge)}
@@ -542,18 +583,73 @@ const stat=(p,x)=>{const y=add(p,'div',null,'cells');x.forEach(([h,a,b])=>{let e
 const note=(p,h,t)=>{let r=add(p,'div',null,'note28');add(r,'b',h);line(r,t)};
 const bar=(p,name,x,y)=>{row(p,name,n(x)+'  ·  '+pct(x,y));let rail=add(p,'div',null,'bar28');add(rail,'i').style.width=Math.max(0,Math.min(100,100*x/y||0))+'%'};
 const [home,edu,finance,sales,lab]=boards;
-const total=s.missing_selection+s.role_sync_failed-s.failed_without_selection;
-let top=box(home,'الدفعة '+d.batch+'  ·  أين نبدأ؟');
-add(top,'small','توقيت القاهرة   •   آخر قراءة للتسجيل '+stamp(d.readAt)+'   •   الإشراف '+stamp(pick('education').observed_at));
-if([d.readAt,pick('education').observed_at,pick('finance').observed_at].some(k=>!k||Date.now()-Date.parse(k)>86400000))tip(top,'قراءة واحدة على الأقل أقدم من يوم. راجع تواريخ التحديث قبل اتخاذ قرار.');
-line(top,'آخر تاريخ تسجيل وارد '+day(d.through)+'، وأول محاضرة '+day(d.firstLecture)+'، ونهاية المهلة '+day(d.closeDate)+'.');
-stat(home,[['التسجيلات الرسمية',n(d.registrations),'حتى '+day(d.through)],['تحقيق الهدف',pct(d.registrations,d.goal),'المتبقي '+n(Math.max(0,d.goal-d.registrations))],['اعتماد المحاسب',n(f.approved),'الدورة الأساسية'],['مراجعة الإشراف',n(total),'بعد إزالة التداخل']]);
+const total=[s.missing_selection,s.role_sync_failed,s.failed_without_selection].every(Number.isSafeInteger)?s.missing_selection+s.role_sync_failed-s.failed_without_selection:null;
+const proof=window.AqChecks.proof(s,z),state=window.AqChecks.windowState(d);
+const head=box(home,'الدفعة '+d.batch+'  ·  '+state.phase);
+const info=add(head,'details');add(info,'summary','مواعيد الدفعة وتوقيت كل مصدر');
+add(info,'small','القاهرة   •   قراءة التسجيلات '+stamp(d.readAt)+'   •   الإشراف '+stamp(pick('education').observed_at));
+line(info,'موعد أول محاضرة '+day(d.firstLecture)+'  ·  نهاية التسجيل '+day(d.closeDate)+'  ·  آخر تسجيل وارد '+day(d.through));
+const warn=tip(head,state.reason);head.insertBefore(warn,info);
+const stale=x=>!Number.isFinite(Date.parse(x))||Date.now()-Date.parse(x)>86400000||Date.parse(x)>Date.now()+900000;
+if([d.readAt,pick('education').observed_at,pick('finance').observed_at].some(stale))tip(head,'هناك قراءة قديمة أو غير مؤرّخة. تحقّق من توقيت كل مصدر قبل العمل.');
+stat(home,[['التسجيلات الرسمية',n(d.registrations),'حتى '+day(d.through)],['تحقيق الهدف',pct(d.registrations,d.goal),'من '+n(d.goal)],['اعتماد المحاسب',n(f.approved),'الدورة الأساسية'],['أولوية المتابعة',n(proof?proof.priority:total),'بلا تكرار الحالات']]);
+home.insertBefore(home.querySelector('.cells'),head);
+const eq=proof&&s.approved===f.approved&&Date.parse(pick('education').observed_at)===Date.parse(pick('finance').observed_at);
+const reportButton=(p,label,fn)=>{const el=add(p,'button',label,'task02');el.type='button';el.onclick=fn;return el};
+const change=(ref,name,before,current)=>{if([before,current].every(v=>Number.isSafeInteger(v)&&v>=0))row(ref,name,n(before)+' → '+n(current)+'  ('+(current>before?'+':'')+n(current-before)+')')};
+if(proof){
+ const b=box(home,'من الاعتماد إلى تفعيل المساق');
+ line(b,n(proof.ready)+' من '+n(s.approved)+' لديهم اختيار مساق مطابق ونتيجة ناجحة لتحديث الصلاحية. تسجيل الدخول والحضور يحتاجان دليلًا مستقلًا.');
+ const parts=[['مساق ونجاح مسجّل',proof.ready],['مساق بلا نتيجة للصلاحية',proof.unknown],['مساق مع فشل الصلاحية',proof.failed],['بلا رابط مساق',proof.missing]];
+ let ribbon=add(b,'div',null,'ribbon02');ribbon.setAttribute('aria-hidden','true');
+ parts.forEach(([k,v],i)=>{const e=add(ribbon,'span',null,'band'+i);e.style.width=(100*v/s.approved)+'%';let r=add(b,'div',null,'row28');let a=add(r,'span');add(a,'i',null,'key02 band'+i);add(a,'span',k);add(r,'bdi',n(v)+'  ·  '+pct(v,s.approved))});
+ line(b,'تحتاج '+n(proof.pending)+' حالة إلى تحقق. منها '+n(proof.priority)+' لها أولوية، و'+n(proof.unknown)+' نراجع سجلّها قبل التصعيد.');
+ if(!eq)tip(b,'تختلف قراءتا المالية والإشراف. طابق التوقيت والعدد أولًا.');
+ reportButton(b,'تفاصيل المطابقة والحضور',()=>{select(1);btns[1].focus();menu.scrollIntoView({block:'start'})});
+ const e1=box(edu,'المطابقة بمفتاح الاشتراك');
+ if(eq)bar(e1,'اشتراكات مطابقة بين المالية والإشراف',s.matched_pairs,s.approved);
+ else tip(e1,'المطابقة تخص وقت قراءة الإشراف. لا تعتمدها لمقارنة قراءتين مختلفتين.');
+ bar(e1,'رابط المساق صحيح في الاتجاهين',s.confirmed_links,s.approved);
+ row(e1,'اختيارات خارج نطاق المعتمدين',n(s.outside_approved));
+ line(e1,'ينتمي كل اختيار مستبعد إلى سجل خارج حالة اعتماد السداد وقت الفحص. لا يُحسب ضمن المتعثرين.');
+ const cov=box(edu,'أدلة بدء التدريب في سجلات الإشراف');
+ for(const [key,label] of [['group_link','ارتباط بمجموعة'],['attendance_link','رابط سجل حضور'],['presence_counter','عدّاد حضور موجب'],['evaluation_trace','أثر تسجيل أو تاريخ تقييم'],['assignment_target','ربط بتكليف'],['submission_link','رابط تسليم واجب']])row(cov,label,s[key]===0?'لا أثر في الحقل':n(s[key]));
+ tip(cov,'هذه إشارات من حقول الإشراف. لا تحسب نسبة الغياب أو الإتمام قبل فحص سجل الحصة ومصدر التقييم الفعلي.');
+} else tip(home,'عرض المطابقة التفصيلي معلّق حتى تتوفر قراءة متسقة للمفاتيح وحالات المساق.');
 let q=box(home,'قائمة العمل حسب الأولوية');
-note(q,'١  ·  تقنية المنصّة  /  '+n(s.role_sync_failed)+' حالة فشل','ابدأ بقراءة سجل آخر خطأ. افحص حسابًا تجريبيًا وتتبع ظهور المساق بعد تعديل الدور. لا تُعد الإرسال جماعيًا.');
-note(q,'٢  ·  الإشراف  /  '+n(s.missing_selection)+' سجلًا بلا رابط مساق','ابدأ بالأقدم. مرّ أكثر من يوم على تغيير الحالة في '+n(s.missing_older_24h)+' منها. تتداخل '+n(s.failed_without_selection)+' حالات مع فشل الدور.');
-note(q,'٣  ·  المالية  /  '+n(f.finance_review_unique)+' حالة للمراجعة','راجع المبلغ والعملة وتاريخ الحركة مع المحاسب. يظل اعتماد الاشتراك قائمًا لحين التسوية.');
+const actions=[
+ ['education','wp_roles','المنصّة',s.role_sync_failed,'فشل تحديث الصلاحية','راجع قاعدة الدور المسموح وسجل الخطأ على حساب اختبار. من هذه الحالات '+n(s.failed_without_selection)+' بلا رابط مساق.'],
+ ['education','missing_tracks','الإشراف',proof?proof.onlyMissing:s.missing_selection,proof?'بلا مساق بعد استبعاد الفشل':'بلا رابط مساق','ابدأ بالأقدم. آخر تعديل للحالة أقدم من يوم في '+n(s.missing_older_24h)+' من أصل '+n(s.missing_selection)+' بلا رابط، بما في ذلك التداخل.'],
+ ['education','verification','الدعم التقني',proof&&proof.unknown,'مساق دون نتيجة للصلاحية','راجع سجل المزامنة قبل إعادة المحاولة. لا تُعدّ هذه الحالات فشلًا.'],
+ ['education','assessment','التقييم',z.pending_evaluation,'اختيارات تنتظر التقييم','افحص ظهور التقييم لحساب مؤهل قبل إرسال تذكير. عدد الاختيارات مستقل عن عدد المشتركين.'],
+ ['finance','payment_checks','المالية',f.finance_review_unique,'اعتمادات تحتاج مراجعة','راجع المبلغ والعملة والتاريخ. لا تخصم هذه الحالات من الاعتمادات.'],
+ ['sales','late_reports','المبيعات',d.reportSlots-d.reports,'خانات تقارير غير مكتملة','قارن مع جدول المناوبات قبل تقييم الفريق.']];
+const controls=add(q,'div',null,'filters02'),queue=add(q,'div');queue.setAttribute('aria-live','polite');
+function paint(area){
+ Array.from(controls.children).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.for===area)));
+ queue.textContent='';
+ for(const [owner,code,team,qty,desc,what] of actions){
+ if((area&&owner!==area)||!Number.isSafeInteger(qty)||qty<=0)continue;
+ let entry=add(queue,'div',null,'note28');add(entry,'b',team+'  ·  '+n(qty)+'  ·  '+desc);line(entry,what);
+ if(work){const rec=work.last(owner,code);add(entry,'small',rec||'لا توجد حركة ضمن آخر 50 حركة متاحة');
+ reportButton(entry,'متابعة في سجل الفريق',()=>work.prepare(owner,code))}
+ }
+ if(!queue.children.length)line(queue,'لا توجد مهام بأعداد مؤكدة في هذا القسم.');
+}
+for(const [k,v] of [['','الكل'],['education','التدريب'],['finance','المالية'],['sales','المبيعات']])reportButton(controls,v,()=>paint(k)).dataset.for=k;
+paint('');
+add(q,'small','وحدات العدّ مختلفة وقد تتداخل. لا تجمع خانات التقارير والاختيارات والاشتراكات.');
+const prev=o.previous,fp=f.previous;
+if(prev&&fp&&Date.parse(prev.at)===Date.parse(fp.at)&&Date.parse(prev.at)<Date.parse(pick('education').observed_at)&&Date.parse(fp.at)<Date.parse(pick('finance').observed_at)){
+ let trend=box(home,'التغيّر منذ القراءة السابقة');
+ add(trend,'small','من '+stamp(prev.at)+' إلى '+stamp(pick('education').observed_at)+' بتوقيت القاهرة');
+ change(trend,'المعتمدون',fp.approved,f.approved);change(trend,'لهم رابط مساق',prev.linked,s.has_selection_link);
+ change(trend,'بلا مساق',prev.missing,s.missing_selection);change(trend,'فشل الصلاحية',prev.failed,s.role_sync_failed);
+ change(trend,'أولوية المتابعة',prev.cases,total);change(trend,'للمراجعة المالية',fp.review,f.finance_review_unique);
+ line(trend,'نسبة حالات الأولوية من المعتمدين تغيّرت من '+pct(prev.cases,prev.approved)+' إلى '+pct(total,s.approved)+'. الفارق في الرصيد لا يحدد مَن تم حل مشكلته.');
+}
 let ref=box(home,'أثر أيام المهلة على الرصيد');
-bar(ref,'حتى '+day(d.mainClose),d.early,d.goal);bar(ref,'الإجمالي بعد المهلة المرصودة',d.registrations,d.goal);line(ref,'دخل '+n(d.grace)+' تسجيلًا بعد الإغلاق الأساسي. لا تثبت المقارنة وحدها أن التمديد سبب الزيادة.');
+bar(ref,'حتى '+day(d.mainClose),d.early,d.goal);bar(ref,'الإجمالي حتى آخر تسجيل وارد',d.registrations,d.goal);line(ref,'دخل '+n(d.grace)+' تسجيلًا بعد الإغلاق الأساسي. لا تثبت المقارنة وحدها أن التمديد سبب الزيادة.');
 (d.history||[]).forEach(([t,x])=>row(ref,day(t),n(x)));
 let track=box(edu,'مسار الاشتراك الأساسي');
 bar(track,'رابط مساق في الإشراف',s.has_selection_link,s.approved);bar(track,'تحديث الدور مسجّل كناجح',s.role_sync_done,s.approved);
@@ -576,12 +672,13 @@ bar(m,'اعتراضات من '+n(d.reachedPrice)+' عرض سعر',d.objections,d
 note(m,'المتابعة','راجع '+n(d.reportSlots-d.reports)+' خانة مع جدول العمل قبل تقييم الفريق. افصل اعتراض القيمة عن توقيت الدفع. راقب التحصيل بعد فترة متابعة واحدة لكل مجموعة.');
 let markets=box(sales,'التسجيلات حسب السوق');add(markets,'small','نعرض حتى 24 سوقًا بها عشرة تسجيلات فأكثر. النسبة من إجمالي الدفعة.');
 Object.entries(d.markets||{}).filter(([key,v])=>!/[<>]/.test(key)&&Number.isSafeInteger(v)&&v>=10).sort((a,b)=>b[1]-a[1]).forEach(([x,v])=>bar(markets,x,v,d.registrations));
-if(f.nominal){let money=box(finance,'المبالغ الاسمية المسجّلة بالعملة');
+if(f.nominal&&Date.parse(f.nominal.asOf)===Date.parse(pick('finance').observed_at)){let money=box(finance,'المبالغ الاسمية المسجّلة بالعملة');
 line(money,'تغطية '+n(f.nominal.displayed)+' سجلًا. حُجبت مجموعات صغيرة تشمل '+n(f.nominal.hidden)+' سجلات. لا تُجمع العملات أو تُعامل كصافي تحصيل.');
 f.nominal.currencies.filter(r=>/^[A-Z]{3}$/.test(r.currency)&&Number.isSafeInteger(r.records)&&r.records>=10&&Number.isFinite(r.approved_nominal)&&r.approved_nominal>0).forEach(t=>row(money,t.currency+'  ·  '+n(t.records)+' سجل',n(t.approved_nominal)))}
+if(!state.allow)tip(lab,'إعداد دعوة للتسجيل الحالي متوقف لحين تأكيد الموعد وتغطية البيانات. مسودات الدعم والاستفسار عن الدفعة القادمة متاحة.');
 let agentHandle;
 function select(idx){boards.forEach((p,i)=>{p.hidden=i!==idx;btns[i].setAttribute('aria-pressed',String(i===idx))});
-if(idx===4&&!agentHandle)agentHandle=window.AqAgents.mount(lab,{...d,approved:f.approved,missingTrack:s.missing_selection,pendingEvaluation:z.pending_evaluation})}
+if(idx===4&&!agentHandle)agentHandle=window.AqAgents.mount(lab,{...d,closeDate:state.allow?d.closeDate:null,approved:f.approved,missingTrack:s.missing_selection,pendingEvaluation:z.pending_evaluation})}
 select(0);return {destroy(){if(agentHandle)agentHandle.destroy();shell.remove()}};
 };
 })();
@@ -842,7 +939,7 @@ function tile(p,t){
     pair(b,'دون مبلغ موجب',qty(d.missing_positive_amount));pair(b,'عملة ناقصة',qty(d.missing_currency));pair(b,'مراجعة أخرى',qty(d.review_other));
     small(b,'هذه حالات مراجعة ضمن الدورة الأساسية. لا تخصمها تلقائيًا من الاعتمادات.');
     const n=d.nominal;
-    if(n&&Array.isArray(n.currencies)){
+    if(n&&Date.parse(n.asOf)!==Date.parse(t.observed_at))warn(b,'أرقام العملات تخص وقتًا مختلفًا. أُخفيت حتى تطابق القراءة.');else if(n&&Array.isArray(n.currencies)){
       const curr=details(b,'المبالغ الاسمية لكل عملة');
       small(curr,'وقت القراءة • '+stamp(n.asOf));
       pair(curr,'سجلات معروضة',qty(n.displayed));pair(curr,'سجلات محجوبة لصغر المجموعة',qty(n.hidden));pair(curr,'حالة التحصيل جارية',qty(n.inProgress));
@@ -856,6 +953,12 @@ function tile(p,t){
     const s=d.supervision||{},z=d.selections||{};
     metrics(b,[['معتمد في الإشراف',qty(s.approved)],['دون رابط مساق',qty(s.missing_selection)],['مزامنة دور متعثرة',qty(s.role_sync_failed)],['اختيارات تنتظر التقييم',qty(z.pending_evaluation)]]);
     pair(b,'تغيّرت الحالة منذ أكثر من يوم بلا رابط',qty(s.missing_older_24h));pair(b,'ربط الدور مكتمل',qty(s.role_sync_done));pair(b,'حالة دور غير مبلّغ عنها',qty(s.role_sync_unreported));
+    const match=window.AqChecks.proof(s,z);
+    if(match){
+      pair(b,'مطابقات الاشتراك',qty(s.matched_pairs));pair(b,'رابط مؤكد وصلاحية ناجحة',qty(match.ready));
+      pair(b,'متابعة ذات أولوية دون تداخل',qty(match.priority));pair(b,'اختيار مرتبط بلا نتيجة للدور',qty(match.unknown));
+      small(b,'راجع أدلة الدخول والحضور من نظام التدريب قبل استنتاج التعثر.');
+    }
     const sep=details(b,'فحص المساق والتقييم');pair(sep,'اختيارات حالية',qty(z.current));pair(sep,'حقل المزامنة معلّق',qty(z.wp_status_pending));pair(sep,'تقييم معلّق دون رابط في الحقل',qty(z.pending_without_url));pair(sep,'لا يحتاج تقييمًا',qty(z.not_required));pair(sep,'بانتظار مراجعة العمر',qty(z.age_gate_closed));
     small(b,'حالة دور المتدرب منفصلة عن حالة اختيار المساق. جرّب مسارًا تعليميًا قبل أي تذكير.');
   }
@@ -886,6 +989,18 @@ function logs(tiles,history){
   }
   if(!n)small(list,'لا توجد حركات معروضة.');
   list.open=true;
+  return {
+   last(area,code){
+    const a=history.find(e=>e&&e.area===area&&e.market==='*'&&e.item_code===code&&has(events,e.event_code));
+    return a?'آخر حركة ظاهرة  •  '+events[a.event_code]+'  •  '+stamp(a.happened_at):'';
+   },
+   prepare(area,code){
+    const i=tiles.findIndex(t=>t.area===area&&t.market==='*'&&allowed[t.area].includes(code));
+    if(i<0||!form.isConnected||busy)return;
+    picked.value=String(i);setItems();item.value=code;event.value='followup';ok.checked=false;
+    event.focus();box.scrollIntoView({block:'start'});
+   }
+  };
 }
 function reload(){return run(load,'تعذّر التحديث. أعد المحاولة.');}
 async function load(g,claimed=false,message=''){
@@ -916,6 +1031,10 @@ async function load(g,claimed=false,message=''){
   const grid=el(view,'div','ggrid'),branches=tiles.filter(t=>t.area==='branch');
   const main=tiles.filter(t=>t.area!=='branch');
   main.forEach(t=>tile(grid,t));
+  if(main.some(t=>t.area==='director')){
+    const secondary=details(view,'بطاقات الصلاحيات والفروع');
+    secondary.appendChild(grid);
+  }
   if(branches.length===1)tile(grid,branches[0]);
   if(branches.length>1){
     const box=el(grid,'div','gbox');title(box,'الأسواق المتاحة');
@@ -924,10 +1043,10 @@ async function load(g,claimed=false,message=''){
     function market(){panel.textContent='';tile(panel,branches[Number(branch.value)]);}
     market();branch.addEventListener('change',market);
   }
-  logs(tiles,history);
+  const work=logs(tiles,history);
   if(tiles.some(t=>t.area==='director')){
-    const host=el(view,'div');host.id='directorBox';view.insertBefore(host,grid);
-    try{widget=window.renderDirector&&window.renderDirector(document.getElementById('directorBox'),tiles);}
+    const host=el(view,'div');host.id='directorBox';view.insertBefore(host,grid.parentNode===view?grid:grid.parentNode);
+    try{widget=window.renderDirector&&window.renderDirector(document.getElementById('directorBox'),tiles,work);}
     catch(_){host.textContent='';warn(host,'تعذّر عرض أدوات الإدارة الإضافية.');}
   }
   if(message)say(message,true);
